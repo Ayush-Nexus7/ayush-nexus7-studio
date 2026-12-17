@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYUSH — DIGITAL WORLD | Flagship Creative Engineering &amp; Web Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+<title>AYUSH NEXUS 7 | Web Engineering &amp; Digital Studio</title>
+<meta name="description" content="AYUSH NEXUS 7 builds fast, responsive websites and digital portfolio experiences.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ayush-nexus7-studio.netlify.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AYUSH NEXUS 7">
+<meta property="og:title" content="AYUSH NEXUS 7 | Web Engineering &amp; Digital Studio">
+<meta property="og:description" content="AYUSH NEXUS 7 builds fast, responsive websites and digital portfolio experiences.">
+<meta property="og:url" content="https://ayush-nexus7-studio.netlify.app/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AYUSH NEXUS 7 | Web Engineering &amp; Digital Studio">
+<meta name="twitter:description" content="AYUSH NEXUS 7 builds fast, responsive websites and digital portfolio experiences.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "url": "https://ayush-nexus7-studio.netlify.app/",
+      "name": "AYUSH NEXUS 7"
+    },
+    {
+      "@type": "Organization",
+      "name": "AYUSH NEXUS 7",
+      "url": "https://ayush-nexus7-studio.netlify.app/"
+    }
+  ]
+}
+</script>
+
+    <style>
+        /* ==================== STRICT BLACK, WHITE & ELECTRIC COBALT BLUE TOKENS ==================== */
+        :root {
+            --bg-canvas: #FFFFFF;
+            --bg-surface: #F8FAFC;
+            --bg-elevated: #F1F5F9;
+            --bg-header: rgba(255, 255, 255, 0.88);
+            --text-main: #09090B;
+            --text-secondary: #52525B;
+            --text-muted: #71717A;
+            --border-hairline: rgba(9, 9, 11, 0.10);
+            --border-hover: #2563EB;
+            --accent-blue: #2563EB;
+            --accent-blue-hover: #1D4ED8;
+            --accent-blue-soft: rgba(37, 99, 235, 0.08);
+            --accent-blue-border: rgba(37, 99, 235, 0.28);
+            --btn-primary-bg: #2563EB;
+            --btn-primary-text: #FFFFFF;
+            --spotlight-glow: rgba(37, 99, 235, 0.11);
+            --hero-radial: rgba(37, 99, 235, 0.09);
+            --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 18px 38px -18px rgba(37, 99, 235, 0.14);
+        }
+
+        html.dark {
+            --bg-canvas: #050508;
+            --bg-surface: #0C0D12;
+            --bg-elevated: #12141C;
+            --bg-header: rgba(12, 13, 18, 0.86);
+            --text-main: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --border-hairline: rgba(255, 255, 255, 0.09);
+            --border-hover: #3B82F6;
+            --accent-blue: #3B82F6;
+            --accent-blue-hover: #2563EB;
+            --accent-blue-soft: rgba(59, 130, 246, 0.12);
+            --accent-blue-border: rgba(59, 130, 246, 0.36);
+            --btn-primary-bg: #2563EB;
+            --btn-primary-text: #FFFFFF;
+            --spotlight-glow: rgba(59, 130, 246, 0.18);
+            --hero-radial: rgba(37, 99, 235, 0.22);
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6), 0 24px 48px -20px rgba(37, 99, 235, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+        }
+
+        /* Editorial Surface & Cursor-Spotlight Card */
+        .studio-card {
+            position: relative;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.35s ease, border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .studio-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(580px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-glow), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .studio-card:hover::before {
+            opacity: 1;
+        }
+
+        .studio-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .studio-elevated {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-hairline);
+            transition: background-color 0.35s ease, border-color 0.25s ease;
+        }
+
+        /* Sticky Top Agency Header */
+        .studio-header-bar {
+            background-color: var(--bg-header);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-hairline);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.26);
+            transition: background-color 0.35s ease, border-color 0.25s ease;
+        }
+
+        .text-main { color: var(--text-main); }
+        .text-sec { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+        .text-cobalt { color: var(--accent-blue); }
+        .border-line { border-color: var(--border-hairline); }
+
+        .badge-cobalt {
+            background-color: var(--accent-blue-soft);
+            border: 1px solid var(--accent-blue-border);
+            color: var(--accent-blue);
+        }
+
+        .btn-studio-solid {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+            box-shadow: 0 6px 20px -6px rgba(37, 99, 235, 0.65);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-studio-solid:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.85);
+        }
+
+        /* Hero Typography Scale */
+        .hero-headline {
+            font-size: clamp(2.35rem, 4.9vw, 4.35rem);
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+        }
+
+        /* Architectural Grid & Cobalt Glow Backdrop */
+        .hero-backdrop {
+            background-image:
+                radial-gradient(ellipse 72% 55% at 50% 0%, var(--hero-radial), transparent 72%),
+                linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+            background-size: 100% 100%, 48px 48px, 48px 48px;
+            background-position: center top, center top, center top;
+        }
+
+        .arch-grid-bg {
+            background-image: linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+                              linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* ==================== SPLIT ARCHITECTURAL CURTAIN PRELOADER (~1.2s) ==================== */
+        #studioPreloader {
+            pointer-events: auto;
+        }
+        #studioPreloader.curtain-open {
+            pointer-events: none;
+        }
+        .curtain-panel-top,
+        .curtain-panel-bottom {
+            transition: transform 0.68s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        #studioPreloader.curtain-open .curtain-panel-top {
+            transform: translateY(-100%);
+        }
+        #studioPreloader.curtain-open .curtain-panel-bottom {
+            transform: translateY(100%);
+        }
+        #preloaderContent {
+            transition: opacity 0.25s ease, transform 0.3s ease;
+        }
+        #studioPreloader.curtain-open #preloaderContent {
+            opacity: 0;
+            transform: scale(0.97);
+        }
+
+        @keyframes kineticRise {
+            0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        .kinetic-title {
+            animation: kineticRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Scroll Reveal */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Tilt Browser Frame */
+        .tilt-browser {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Cobalt Range Slider */
+        input[type="range"].cobalt-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-hairline);
+            outline: none;
+        }
+        input[type="range"].cobalt-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2563EB;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.6);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].cobalt-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* FAQ Accordion Transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== 1. ARCHITECTURAL SPLIT-CURTAIN PRELOADER (~1.2s) ==================== -->
+    <div id="studioPreloader" class="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden">
+        <div class="curtain-panel-top fixed inset-x-0 top-0 h-1/2 bg-[#050508] border-b border-white/10 z-0"></div>
+        <div class="curtain-panel-bottom fixed inset-x-0 bottom-0 h-1/2 bg-[#050508] z-0"></div>
+
+        <div id="preloaderContent" class="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10 text-white">
+            <div class="max-w-[1240px] w-full mx-auto flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-slate-400 uppercase">
+                <span>FLAGSHIP CREATIVE ENGINEERING STUDIO</span>
+                <span class="text-blue-400">NEW DELHI // WORLDWIDE</span>
+            </div>
+
+            <div class="max-w-[1240px] w-full mx-auto text-center my-auto py-6">
+                <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-blue-600/15 border border-blue-500/45 flex items-center justify-center shadow-[0_0_44px_-8px_rgba(37,99,235,0.85)]">
+                    <span class="font-sans font-extrabold text-2xl tracking-tight text-white">
+                        A<span class="text-blue-400">.</span>
+                    </span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/35 bg-blue-500/10 font-mono text-[10px] tracking-[0.2em] text-blue-400 uppercase mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                    <span>HIGH-CRAFT WEB ARCHITECTURE</span>
+                </div>
+
+                <h1 class="kinetic-title font-sans font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-white">
+                    AYUSH <span class="font-serif italic font-normal text-blue-500 px-1">—</span> DIGITAL WORLD
+                </h1>
+
+                <div class="max-w-xs mx-auto mt-7">
+                    <div class="flex items-center justify-between font-mono text-[11px] text-slate-400 mb-2">
+                        <span id="loaderStatus">INITIALIZING STUDIO</span>
+                        <span id="loaderPercent" class="text-blue-400 font-semibold">0%</span>
+                    </div>
+                    <div class="w-full h-[2px] bg-white/10 overflow-hidden rounded-full">
+                        <div id="loaderBar" class="h-full w-0 bg-blue-500 transition-all duration-75"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-[1240px] w-full mx-auto flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-slate-500 uppercase">
+                <span>BLACK / WHITE / COBALT</span>
+                <button onclick="dismissPreloader(true)" class="text-slate-300 hover:text-blue-400 underline underline-offset-4 transition">
+                    Skip Intro →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. TOP ANNOUNCEMENT BAR + FLOATING GLASS NAVBAR ==================== -->
+    <div class="bg-[#050508] text-white border-b border-white/10 px-4 py-2 text-center font-mono text-[11px] tracking-wide">
+        <div class="max-w-[1240px] mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-2 text-blue-400 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>2 CLIENT SLOTS OPEN FOR THIS MONTH</span>
+            </span>
+            <span class="hidden sm:inline text-white/25">|</span>
+            <span class="text-slate-300">Bespoke Web Engineering &amp; Digital Worlds • ₹20,000 – ₹50,000+ Tier</span>
+            <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)' })" class="text-blue-400 hover:text-blue-300 underline underline-offset-4 font-semibold transition">
+                Reserve Sprint →
+            </button>
+        </div>
+    </div>
+
+    <div class="sticky top-0 z-50 pt-3 px-4 sm:px-6 pointer-events-none">
+        <header class="max-w-[1240px] mx-auto h-14 sm:h-16 px-4 sm:px-5 rounded-full studio-header-bar flex items-center justify-between gap-2 pointer-events-auto">
+            <!-- Brand Mark -->
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-sans font-extrabold text-sm flex items-center justify-center shadow-sm shadow-blue-600/40">
+                    A
+                </span>
+                <span class="font-sans font-extrabold text-base tracking-tight text-main">
+                    AYUSH<span class="text-cobalt">.</span>
+                </span>
+                <span class="hidden 2xl:inline-block font-mono text-[10px] tracking-[0.16em] text-cobalt uppercase px-2 py-0.5 rounded-full badge-cobalt">
+                    DIGITAL WORLD
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-sec">
+                <a href="#work" class="hover:text-main transition">Work</a>
+                <a href="#capabilities" class="hover:text-main transition">Capabilities</a>
+                <a href="#compare" class="hover:text-main transition">Compare</a>
+                <a href="#pricing" class="hover:text-main transition">Pricing</a>
+                <a href="#estimator" class="hover:text-main transition">Estimator</a>
+                <a href="#process" class="hover:text-main transition">Process</a>
+                <a href="#faq" class="hover:text-main transition">FAQ</a>
+            </nav>
+
+            <!-- Right Controls: Segmented Light/Dark Switcher + Replay Intro + Discovery Call CTA -->
+            <div class="flex items-center gap-2">
+                <div role="group" aria-label="Color Theme Switcher" class="inline-flex items-center p-1 rounded-full studio-elevated">
+                    <button id="btnLightMode" onclick="setStudioTheme('light')" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button id="btnDarkMode" onclick="setStudioTheme('dark')" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <span>Dark</span>
+                    </button>
+                </div>
+
+                <!-- Replay Intro Button -->
+                <button onclick="replayPreloader()" title="Replay Opening Animation (Shortcut: T for Theme)" aria-label="Replay Opening Animation" class="hidden sm:flex w-8 h-8 rounded-full studio-elevated items-center justify-center text-sec hover:text-cobalt transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+
+                <!-- Primary Cobalt CTA -->
+                <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)' })" class="btn-studio-solid px-4 py-2 rounded-full text-xs font-semibold tracking-tight flex items-center gap-1.5 shrink-0">
+                    <span class="hidden sm:inline">Book Discovery Call</span>
+                    <span class="sm:hidden">Book Call</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- ==================== 3. FLAGSHIP HERO WITH INTERACTIVE COBALT CONSTELLATION CANVAS ==================== -->
+    <main id="top">
+        <section class="relative hero-backdrop pt-12 sm:pt-18 pb-16 sm:pb-24 px-5 sm:px-8 overflow-hidden">
+            <!-- Interactive Cobalt Constellation Network Canvas -->
+            <canvas id="cobaltMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+
+            <div class="relative z-10 max-w-[1240px] mx-auto">
+                <!-- Centered Editorial Hero Copy -->
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-cobalt mb-6">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        <span class="font-mono text-[11px] tracking-[0.14em] uppercase font-semibold">
+                            AYUSH — DIGITAL WORLD • ₹20K–₹50K+ FLAGSHIP WEB STUDIO
+                        </span>
+                    </div>
+
+                    <h1 class="hero-headline font-sans font-extrabold text-main">
+                        Websites engineered to look like a million-dollar brand — and
+                        <span class="font-serif italic font-normal text-cobalt">convert like one.</span>
+                    </h1>
+
+                    <p class="mt-5 max-w-2xl mx-auto text-base sm:text-[18px] text-sec leading-relaxed">
+                        We partner with ambitious Indian and global founders to design and engineer bespoke, sub-second digital flagships that command instant authority and turn high-intent visitors into closed deals.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                        <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)' })" class="btn-studio-solid px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                            <span>Start a ₹20k–₹50k+ Project →</span>
+                        </button>
+                        <a href="#work" class="px-7 py-3.5 rounded-full studio-card text-sm font-semibold text-main inline-flex items-center gap-2 hover:text-cobalt">
+                            <span>Explore Live Deployments</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Studio Architecture Blueprint & Telemetry Frame -->
+                <div class="mt-12 sm:mt-16 studio-card rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-line">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+                            <span class="font-mono text-[11px] tracking-[0.16em] uppercase font-semibold text-main">
+                                STUDIO ARCHITECTURE BLUEPRINT // VERIFIED TELEMETRY
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px] text-sec">
+                            <span class="px-2.5 py-1 rounded-md badge-cobalt font-semibold">DIRECT FOUNDER ACCESS</span>
+                            <span class="hidden sm:inline px-2.5 py-1 rounded-md studio-elevated">NEW DELHI • GLOBAL</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 Live Studio Metrics -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="studio-elevated rounded-xl p-4 sm:p-5">
+                            <div class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">LIGHTHOUSE SCORE</div>
+                            <div class="font-sans font-extrabold text-2xl sm:text-3xl text-main mt-1">99+</div>
+                            <div class="text-xs text-sec mt-1">Performance &amp; Core Vitals</div>
+                        </div>
+                        <div class="studio-elevated rounded-xl p-4 sm:p-5">
+                            <div class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">DELIVERY SPEED</div>
+                            <div class="font-sans font-extrabold text-2xl sm:text-3xl text-main mt-1">&lt; 14 Days</div>
+                            <div class="text-xs text-sec mt-1">Wireframe to Global Launch</div>
+                        </div>
+                        <div class="studio-elevated rounded-xl p-4 sm:p-5">
+                            <div class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">ENGINEERING</div>
+                            <div class="font-sans font-extrabold text-2xl sm:text-3xl text-main mt-1">100%</div>
+                            <div class="text-xs text-sec mt-1">Custom Hand-Crafted Code</div>
+                        </div>
+                        <div class="studio-elevated rounded-xl p-4 sm:p-5">
+                            <div class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">COLLABORATION</div>
+                            <div class="font-sans font-extrabold text-2xl sm:text-3xl text-main mt-1">1-on-1</div>
+                            <div class="text-xs text-sec mt-1">Direct Founder Execution</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Live Blueprint Layer Switcher + Real Netlify Launchers -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                        <!-- Blueprint Layer Inspector (5 cols) -->
+                        <div class="lg:col-span-5 studio-elevated rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">BLUEPRINT LAYER</span>
+                                    <div class="inline-flex gap-1">
+                                        <button onclick="setBlueprintLayer(0, this)" class="bp-btn px-2 py-0.5 rounded font-mono text-[10px] font-semibold btn-studio-solid">UI/UX</button>
+                                        <button onclick="setBlueprintLayer(1, this)" class="bp-btn px-2 py-0.5 rounded font-mono text-[10px] font-medium studio-card text-sec hover:text-main">SPEED</button>
+                                        <button onclick="setBlueprintLayer(2, this)" class="bp-btn px-2 py-0.5 rounded font-mono text-[10px] font-medium studio-card text-sec hover:text-main">ROI</button>
+                                    </div>
+                                </div>
+                                <div id="bpTitle" class="font-sans font-bold text-sm text-main">Editorial Typography &amp; Spatial Grid</div>
+                                <p id="bpDesc" class="text-xs text-sec mt-1 leading-relaxed">
+                                    Disciplined Black, White &amp; Electric Cobalt hierarchy engineered so high-ticket buyers trust your brand in under 3 seconds.
+                                </p>
+                            </div>
+                            <div id="bpTag" class="mt-3 pt-2.5 border-t border-line font-mono text-[10px] text-cobalt">
+                                BENCHMARK: ZERO TEMPLATE BLOAT • FULL RESPONSIVE PARITY
+                            </div>
+                        </div>
+
+                        <!-- Direct Real Netlify Launchers (7 cols) -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="studio-elevated rounded-xl p-4 flex flex-col justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        <span class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">DEPLOYED ON NETLIFY</span>
+                                    </div>
+                                    <div class="font-sans font-bold text-sm text-main truncate mt-1">Ayush Nova7 Portfolio</div>
+                                    <div class="font-mono text-[11px] text-mut truncate">ayush-nova7portfolio1.netlify.app</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openCaseStudy(0)" class="flex-1 px-3 py-1.5 rounded-full studio-card text-xs font-semibold text-main hover:text-cobalt transition text-center">
+                                        Inspect Build
+                                    </button>
+                                    <a href="https://ayush-nova7portfolio1.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-studio-solid px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 shrink-0">
+                                        <span>Live ↗</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="studio-elevated rounded-xl p-4 flex flex-col justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        <span class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold">DEPLOYED ON NETLIFY</span>
+                                    </div>
+                                    <div class="font-sans font-bold text-sm text-main truncate mt-1">AyushVerse Portfolio</div>
+                                    <div class="font-mono text-[11px] text-mut truncate">ayushverseportfolio.netlify.app</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openCaseStudy(1)" class="flex-1 px-3 py-1.5 rounded-full studio-card text-xs font-semibold text-main hover:text-cobalt transition text-center">
+                                        Inspect Build
+                                    </button>
+                                    <a href="https://ayushverseportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-studio-solid px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 shrink-0">
+                                        <span>Live ↗</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. VERIFIED LIVE DEPLOYMENTS (ONLY REAL NETLIFY SITES + DESKTOP/MOBILE TOGGLE) ==================== -->
+        <section id="work" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal-up">
+                    <div>
+                        <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                            01 / SELECTED WORK — VERIFIED LIVE DEPLOYMENTS
+                        </span>
+                        <h2 class="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-main">
+                            Production <span class="font-serif italic font-normal text-cobalt">Flagship</span> Builds
+                        </h2>
+                    </div>
+                    <p class="text-sm text-sec max-w-md mt-3 md:mt-0 leading-relaxed">
+                        Toggle between Desktop and Mobile viewport previews, inspect Lighthouse telemetry, or launch our real live builds directly on Netlify.
+                    </p>
+                </div>
+
+                <!-- Two Elaborate Real Project Showcases -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <!-- PROJECT 01: Ayush Nova7 Portfolio -->
+                    <article class="studio-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+                        <div>
+                            <!-- Multi-Device Viewport Preview Header -->
+                            <div class="p-5 sm:p-6 arch-grid-bg studio-elevated border-x-0 border-t-0">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-400 font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        DEPLOYED ON NETLIFY
+                                    </span>
+                                    <div class="inline-flex p-0.5 rounded-full studio-card">
+                                        <button onclick="setProjectViewport(0, 'desktop', this)" class="vp-btn-0 px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold btn-studio-solid">Desktop</button>
+                                        <button onclick="setProjectViewport(0, 'mobile', this)" class="vp-btn-0 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium text-sec hover:text-main">Mobile</button>
+                                    </div>
+                                </div>
+
+                                <!-- Responsive Viewport Frame Container -->
+                                <div id="projFrame0" class="tilt-browser mx-auto w-full transition-all duration-300 rounded-xl overflow-hidden border border-line bg-[#050508] text-white shadow-2xl">
+                                    <div class="px-3.5 py-2.5 bg-[#0C0D12] border-b border-white/10 flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                        </div>
+                                        <div class="px-3 py-0.5 rounded-md bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300 truncate max-w-[220px]">
+                                            https://ayush-nova7portfolio1.netlify.app/
+                                        </div>
+                                        <button onclick="openCaseStudy(0, 'live')" class="px-2 py-0.5 rounded bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 font-mono text-[9px] text-blue-300 font-semibold transition shrink-0">
+                                            IFRAME
+                                        </button>
+                                    </div>
+
+                                    <div onclick="openCaseStudy(0)" class="p-5 sm:p-6 bg-gradient-to-br from-[#050508] via-[#0A1124] to-[#050508] cursor-pointer group">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="font-sans font-extrabold text-xs tracking-wider text-white">NOVA7<span class="text-blue-500">.PORTFOLIO</span></span>
+                                            <span class="font-mono text-[10px] text-blue-400">v2.4 LIVE</span>
+                                        </div>
+                                        <div class="font-sans font-bold text-lg sm:text-xl text-white leading-snug group-hover:text-blue-300 transition">
+                                            Spatial Portfolio Architecture &amp; Interactive Frontend
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                                            Engineered with fluid 60fps micro-interactions, responsive mobile-first grids, and sub-second Netlify edge caching.
+                                        </p>
+                                        <!-- Lighthouse 4-Score Audit Strip -->
+                                        <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-blue-400">99</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">PERF</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-white">100</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">A11Y</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-white">100</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">BEST</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-blue-600/20 border border-blue-500/40">
+                                                <div class="font-sans font-extrabold text-xs text-blue-300">100</div>
+                                                <div class="font-mono text-[8px] text-blue-200 uppercase mt-0.5">SEO</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Case Study Metadata & Engineering Teardown -->
+                            <div class="p-6 sm:p-7 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-[11px] tracking-wider text-cobalt uppercase font-semibold">
+                                        PROJECT 01 // CREATIVE DIRECTION &amp; UI/UX
+                                    </span>
+                                    <span class="font-mono text-[11px] text-mut">ayush-nova7portfolio1.netlify.app</span>
+                                </div>
+
+                                <h3 class="font-sans font-extrabold text-2xl text-main mb-3">
+                                    Ayush Nova7 Portfolio
+                                </h3>
+
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Spatial Grid</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">60fps Motion</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Mobile-First</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Netlify Edge CDN</span>
+                                </div>
+
+                                <ul class="space-y-2 text-xs sm:text-sm text-sec mb-5">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>Custom spatial layout with disciplined contrast and clear visual hierarchy</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>Fluid micro-interactions &amp; responsive mobile-first grid across all breakpoints</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>Verified 99/100/100/100 Lighthouse audit deployed globally on Netlify</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                            <a href="https://ayush-nova7portfolio1.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-studio-solid px-5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2">
+                                <span>Visit Live Site ↗</span>
+                            </a>
+                            <button onclick="openCaseStudy(0)" class="px-4 py-2.5 rounded-full studio-elevated text-xs font-semibold text-main hover:text-cobalt inline-flex items-center gap-1.5 transition">
+                                <span>Inspect Live Build</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 02: AyushVerse Portfolio -->
+                    <article class="studio-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+                        <div>
+                            <!-- Multi-Device Viewport Preview Header -->
+                            <div class="p-5 sm:p-6 arch-grid-bg studio-elevated border-x-0 border-t-0">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-400 font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        DEPLOYED ON NETLIFY
+                                    </span>
+                                    <div class="inline-flex p-0.5 rounded-full studio-card">
+                                        <button onclick="setProjectViewport(1, 'desktop', this)" class="vp-btn-1 px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold btn-studio-solid">Desktop</button>
+                                        <button onclick="setProjectViewport(1, 'mobile', this)" class="vp-btn-1 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium text-sec hover:text-main">Mobile</button>
+                                    </div>
+                                </div>
+
+                                <!-- Responsive Viewport Frame Container -->
+                                <div id="projFrame1" class="tilt-browser mx-auto w-full transition-all duration-300 rounded-xl overflow-hidden border border-line bg-[#050508] text-white shadow-2xl">
+                                    <div class="px-3.5 py-2.5 bg-[#0C0D12] border-b border-white/10 flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                        </div>
+                                        <div class="px-3 py-0.5 rounded-md bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300 truncate max-w-[220px]">
+                                            https://ayushverseportfolio.netlify.app/
+                                        </div>
+                                        <button onclick="openCaseStudy(1, 'live')" class="px-2 py-0.5 rounded bg-blue-600/25 hover:bg-blue-600/40 border border-blue-500/40 font-mono text-[9px] text-blue-300 font-semibold transition shrink-0">
+                                            IFRAME
+                                        </button>
+                                    </div>
+
+                                    <div onclick="openCaseStudy(1)" class="p-5 sm:p-6 bg-gradient-to-tr from-[#050508] via-[#0B142C] to-[#050508] cursor-pointer group">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="font-sans font-extrabold text-xs tracking-wider text-white">AYUSH<span class="text-blue-500">VERSE</span></span>
+                                            <span class="font-mono text-[10px] text-blue-400">&lt; 0.7s FCP</span>
+                                        </div>
+                                        <div class="font-sans font-bold text-lg sm:text-xl text-white leading-snug group-hover:text-blue-300 transition">
+                                            Brand Identity, Motion System &amp; Conversion Showcase
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                                            Built with high-contrast editorial typography, multi-section storytelling, and a conversion-engineered inquiry flow.
+                                        </p>
+                                        <!-- Lighthouse 4-Score Audit Strip -->
+                                        <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-blue-400">99</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">PERF</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-white">100</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">A11Y</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                                                <div class="font-sans font-extrabold text-xs text-white">100</div>
+                                                <div class="font-mono text-[8px] text-slate-400 uppercase mt-0.5">BEST</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-blue-600/20 border border-blue-500/40">
+                                                <div class="font-sans font-extrabold text-xs text-blue-300">100</div>
+                                                <div class="font-mono text-[8px] text-blue-200 uppercase mt-0.5">SEO</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Case Study Metadata & Engineering Teardown -->
+                            <div class="p-6 sm:p-7 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-[11px] tracking-wider text-cobalt uppercase font-semibold">
+                                        PROJECT 02 // BRAND IDENTITY &amp; CONVERSION UI
+                                    </span>
+                                    <span class="font-mono text-[11px] text-mut">ayushverseportfolio.netlify.app</span>
+                                </div>
+
+                                <h3 class="font-sans font-extrabold text-2xl text-main mb-3">
+                                    AyushVerse Portfolio
+                                </h3>
+
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Editorial Typography</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Motion System</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Conversion Flow</span>
+                                    <span class="px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px]">Zero CLS</span>
+                                </div>
+
+                                <ul class="space-y-2 text-xs sm:text-sm text-sec mb-5">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>High-contrast editorial typography paired with cohesive personal brand storytelling</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>Multi-section narrative flow guiding prospects directly into project inquiries</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cobalt font-mono font-bold mt-0.5">✓</span>
+                                        <span>Sub-second load time with clean semantic markup and zero layout shift</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                            <a href="https://ayushverseportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-studio-solid px-5 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2">
+                                <span>Visit Live Site ↗</span>
+                            </a>
+                            <button onclick="openCaseStudy(1)" class="px-4 py-2.5 rounded-full studio-elevated text-xs font-semibold text-main hover:text-cobalt inline-flex items-center gap-1.5 transition">
+                                <span>Inspect Live Build</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE TECH STACK & ENGINEERING STANDARDS MATRIX ==================== -->
+        <section id="standards" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+                    <div>
+                        <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                            02 / ENGINEERING STANDARDS MATRIX
+                        </span>
+                        <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                            Built Like Software, <span class="font-serif italic font-normal text-cobalt">Not a Template</span>
+                        </h2>
+                    </div>
+
+                    <!-- Filterable Category Tabs -->
+                    <div class="flex flex-wrap gap-2" id="stackTabs">
+                        <button onclick="switchStackTab('frontend', this)" class="stack-tab-btn px-4 py-2 rounded-full text-xs font-semibold btn-studio-solid">
+                            Frontend &amp; Motion
+                        </button>
+                        <button onclick="switchStackTab('performance', this)" class="stack-tab-btn px-4 py-2 rounded-full text-xs font-medium studio-elevated text-sec hover:text-main transition">
+                            Performance &amp; SEO
+                        </button>
+                        <button onclick="switchStackTab('payments', this)" class="stack-tab-btn px-4 py-2 rounded-full text-xs font-medium studio-elevated text-sec hover:text-main transition">
+                            Payments &amp; Backend
+                        </button>
+                        <button onclick="switchStackTab('hosting', this)" class="stack-tab-btn px-4 py-2 rounded-full text-xs font-medium studio-elevated text-sec hover:text-main transition">
+                            Security &amp; Hosting
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Engineering Matrix Grid -->
+                <div id="stackMatrixGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-up"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. 6-CARD FULL-STACK CAPABILITIES BENTO GRID ==================== -->
+        <section id="capabilities" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal-up">
+                    <div>
+                        <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                            03 / FULL-STACK CAPABILITIES
+                        </span>
+                        <h2 class="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-main">
+                            End-to-End Digital <span class="font-serif italic font-normal text-cobalt">Engineering</span>
+                        </h2>
+                    </div>
+                    <p class="text-sm text-sec max-w-md mt-3 md:mt-0 leading-relaxed">
+                        Everything a high-growth company needs to design, engineer, optimize, and scale an authoritative web presence under one roof.
+                    </p>
+                </div>
+
+                <!-- 6-Card Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up">
+                    <!-- Card 01 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">01 // WEB FLAGSHIPS</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">High-Conversion Brand Websites</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                Bespoke agency, founder, and corporate websites engineered with crisp visual hierarchy to convert skeptical visitors into booked calls.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Custom Figma-to-Code Design System</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Persuasive Above-the-Fold Messaging</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Full Mobile, Tablet &amp; 4K Parity</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            INCLUDED IN ALL TIERS
+                        </div>
+                    </div>
+
+                    <!-- Card 02 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">02 // MOTION CHOREOGRAPHY</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m8 17 4 4 4-4"/><path d="M3 12h18"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">Interactive 3D &amp; Scroll Choreography</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                GPU-accelerated 60fps transitions, interactive canvas particles, and tactile 3D card tilts that elevate perceived brand value.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Architectural Split-Curtain Intros</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Cursor-Tracking Spotlight Borders</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Zero-Lag Mobile Touch Physics</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            60FPS GPU ACCELERATED
+                        </div>
+                    </div>
+
+                    <!-- Card 03 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">03 // E-COMMERCE</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">E-Commerce &amp; Razorpay / Stripe Stores</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                High-velocity D2C product storefronts with frictionless UPI, Razorpay, and Stripe checkout flows built to maximize order value.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Instant Cart Drawer &amp; Variant Switcher</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Razorpay UPI / Cards &amp; Stripe Ready</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Automated Order &amp; WhatsApp Alerts</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            D2C CONVERSION OPTIMIZED
+                        </div>
+                    </div>
+
+                    <!-- Card 04 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">04 // SAAS &amp; PRODUCT UI</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">SaaS &amp; Web App Interfaces</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                Clean product marketing sites, interactive calculators, and modular React/Next.js frontends ready for Series A scrutiny.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Interactive ROI &amp; Pricing Calculators</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Light &amp; Dark Theme Token Systems</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Clean Component Architecture</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            MODULAR FRONTEND CODE
+                        </div>
+                    </div>
+
+                    <!-- Card 05 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">05 // TECHNICAL SEO</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">Technical SEO &amp; Core Web Vitals</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                Sub-second asset delivery, semantic HTML5 structure, OpenGraph cards, and JSON-LD schema engineered for Google dominance.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> 98+ Google PageSpeed Guarantee</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> JSON-LD Rich Snippet Schema</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Sitemap, Robots &amp; Meta Architecture</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            99+ LIGHTHOUSE STANDARD
+                        </div>
+                    </div>
+
+                    <!-- Card 06 -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-cobalt font-semibold">06 // LAUNCH &amp; RETAINERS</span>
+                                <div class="w-10 h-10 rounded-xl badge-cobalt flex items-center justify-center">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="font-sans font-bold text-lg text-main mb-2">Managed Launch &amp; Growth Retainers</h3>
+                            <p class="text-sm text-sec leading-relaxed mb-4">
+                                Zero-downtime global CDN deployment, custom SSL domain configuration, analytics wiring, and ongoing priority feature sprints.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Netlify / Vercel Global Edge Setup</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> GA4, Meta Pixel &amp; Lead CRM Sync</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> 100% Source Code &amp; IP Ownership</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+                            ZERO VENDOR LOCK-IN
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. AGENCY VS. FREELANCER COMPARISON MATRIX ==================== -->
+        <section id="compare" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="max-w-2xl mb-12 reveal-up">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        04 / THE STUDIO ADVANTAGE
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                        Why Founders Choose <span class="font-serif italic font-normal text-cobalt">AYUSH — DIGITAL WORLD</span>
+                    </h2>
+                    <p class="text-sm text-sec mt-2.5 leading-relaxed">
+                        See how a dedicated creative engineering studio compares against cheap ₹5k template freelancers and slow traditional agencies.
+                    </p>
+                </div>
+
+                <div class="studio-card rounded-2xl overflow-hidden reveal-up">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[680px]">
+                            <thead>
+                                <tr class="border-b border-line font-mono text-[11px] uppercase tracking-wider">
+                                    <th class="p-5 text-sec font-semibold">Evaluation Pillar</th>
+                                    <th class="p-5 bg-blue-600/10 text-cobalt font-bold border-x border-blue-500/25">
+                                        AYUSH — DIGITAL WORLD (₹20k–₹50k+)
+                                    </th>
+                                    <th class="p-5 text-mut font-medium">₹5k Template Freelancers</th>
+                                    <th class="p-5 text-mut font-medium">Bloated Traditional Agencies</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[var(--border-hairline)] text-xs sm:text-sm">
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Custom UI/UX &amp; Brand Craft</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-main">
+                                        <span class="text-cobalt font-mono font-bold mr-1.5">✓</span> 100% Bespoke Architecture
+                                    </td>
+                                    <td class="p-5 text-mut">✕ Recycled WordPress / Wix Themes</td>
+                                    <td class="p-5 text-sec">~ Outsourced to Junior Interns</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Speed &amp; Core Web Vitals</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-main">
+                                        <span class="text-cobalt font-mono font-bold mr-1.5">✓</span> Guaranteed 98–100 Lighthouse
+                                    </td>
+                                    <td class="p-5 text-mut">✕ 35–55 Score (Heavy Plugins)</td>
+                                    <td class="p-5 text-sec">~ 65–75 Score (Slow Turnaround)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Mobile &amp; Tablet Responsiveness</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-main">
+                                        <span class="text-cobalt font-mono font-bold mr-1.5">✓</span> Fluid Breakpoint Engineering
+                                    </td>
+                                    <td class="p-5 text-mut">✕ Broken Overflow on Mobile</td>
+                                    <td class="p-5 text-sec">✓ Standard Responsive</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Direct Founder Access</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-main">
+                                        <span class="text-cobalt font-mono font-bold mr-1.5">✓</span> 1-on-1 Direct With Ayush
+                                    </td>
+                                    <td class="p-5 text-sec">~ Unreliable Communication</td>
+                                    <td class="p-5 text-mut">✕ 4 Layers of Account Managers</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Conversion &amp; Lead Funnel UI</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-main">
+                                        <span class="text-cobalt font-mono font-bold mr-1.5">✓</span> Built to Close High-Ticket Leads
+                                    </td>
+                                    <td class="p-5 text-mut">✕ Generic Contact Form Only</td>
+                                    <td class="p-5 text-sec">~ Charged Extra as Add-On</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-main">Delivery Timeline</td>
+                                    <td class="p-5 bg-blue-600/[0.06] border-x border-blue-500/20 font-semibold text-cobalt">
+                                        <span class="font-mono font-bold mr-1.5">✓</span> 7 to 14 Days Guaranteed
+                                    </td>
+                                    <td class="p-5 text-sec">2–4 Weeks (Frequent Delays)</td>
+                                    <td class="p-5 text-mut">✕ 8 to 16 Weeks + ₹2L+ Retainers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. TRANSPARENT ₹20,000 – ₹50,000+ INVESTMENT TIERS ==================== -->
+        <section id="pricing" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="max-w-2xl mb-12 reveal-up">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        05 / TRANSPARENT INVESTMENT TIERS
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-main">
+                        Fixed-Scope <span class="font-serif italic font-normal text-cobalt">Studio</span> Packages
+                    </h2>
+                    <p class="text-sm sm:text-base text-sec mt-3 leading-relaxed">
+                        Clear milestone pricing (50% kick-off, 50% on verified launch) tailored for founders investing ₹20,000 to ₹50,000+ in market-leading web craft.
+                    </p>
+                </div>
+
+                <!-- 3-Column Pricing Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch reveal-up">
+
+                    <!-- TIER 01: Launchpad Presence — ₹20,000 -->
+                    <div class="studio-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-[11px] tracking-widest text-cobalt uppercase font-semibold">TIER 01 // LAUNCHPAD</span>
+                                <span class="font-mono text-[11px] text-mut">7-DAY DELIVERY</span>
+                            </div>
+                            <h3 class="font-sans font-bold text-xl text-main">Launchpad Presence</h3>
+                            <div class="mt-3 mb-3 flex items-baseline gap-1.5">
+                                <span class="font-sans font-extrabold text-4xl tracking-tight text-main">₹20,000</span>
+                                <span class="font-mono text-xs text-mut">/ one-time</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-sec leading-relaxed pb-6 border-b border-line">
+                                Built for solo founders, consultants &amp; focused product launches needing immediate credibility.
+                            </p>
+
+                            <ul class="mt-6 space-y-3 text-xs sm:text-sm text-main">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Up to 4 custom-designed pages / sections</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Bespoke UI/UX &amp; typography hierarchy</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>100% mobile-first responsive engineering</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Basic SEO + WhatsApp &amp; Lead capture integration</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>7-day delivery + 15 days post-launch support</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="openProjectInquiry({ tier: 'Launchpad Presence (₹20,000)', budget: '₹20,000' })" class="mt-8 w-full py-3.5 rounded-full studio-elevated hover:border-blue-500 text-xs sm:text-sm font-semibold text-main hover:text-cobalt transition">
+                            Select Launchpad (₹20,000) →
+                        </button>
+                    </div>
+
+                    <!-- TIER 02: Growth Studio — ₹35,000 (MOST POPULAR) -->
+                    <div class="studio-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between border-2 border-blue-500 shadow-[0_24px_60px_-15px_rgba(37,99,235,0.38)] relative">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="font-mono text-[11px] tracking-widest text-cobalt uppercase font-semibold">TIER 02 // GROWTH STUDIO</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-semibold tracking-wider uppercase">
+                                    MOST POPULAR
+                                </span>
+                            </div>
+                            <h3 class="font-sans font-bold text-xl text-main">Growth Studio</h3>
+                            <div class="mt-3 mb-3 flex items-baseline gap-1.5">
+                                <span class="font-sans font-extrabold text-4xl tracking-tight text-main">₹35,000</span>
+                                <span class="font-mono text-xs text-mut">/ one-time</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-sec leading-relaxed pb-6 border-b border-line">
+                                Our signature tier for scaling startups, agencies &amp; B2B brands ready to dominate their category.
+                            </p>
+
+                            <ul class="mt-6 space-y-3 text-xs sm:text-sm text-main">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Up to 8 custom pages with bespoke architecture</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Interactive motion choreography &amp; micro-interactions</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Full Light &amp; Dark mode theme switcher system</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Technical SEO + JSON-LD schema + CMS/Analytics</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>12-day delivery + 30 days priority support</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)', budget: '₹35,000' })" class="mt-8 w-full py-3.5 rounded-full btn-studio-solid text-xs sm:text-sm font-semibold">
+                            Select Growth Studio (₹35,000) →
+                        </button>
+                    </div>
+
+                    <!-- TIER 03: Flagship Digital World — ₹50,000+ -->
+                    <div class="studio-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-[11px] tracking-widest text-cobalt uppercase font-semibold">TIER 03 // FLAGSHIP</span>
+                                <span class="font-mono text-[11px] text-mut">14-DAY SPRINT</span>
+                            </div>
+                            <h3 class="font-sans font-bold text-xl text-main">Flagship Digital World</h3>
+                            <div class="mt-3 mb-3 flex items-baseline gap-1.5">
+                                <span class="font-sans font-extrabold text-4xl tracking-tight text-main">₹50,000+</span>
+                                <span class="font-mono text-xs text-mut">/ custom</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-sec leading-relaxed pb-6 border-b border-line">
+                                Enterprise-grade digital worlds, SaaS platforms &amp; D2C stores engineered for maximum authority and scale.
+                            </p>
+
+                            <ul class="mt-6 space-y-3 text-xs sm:text-sm text-main">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Up to 15 custom pages or full Web App / E-Commerce</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Custom WebGL / 3D interactive canvas scenes</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Razorpay / Stripe payment gateway &amp; API integrations</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Conversion funnel copywriting &amp; interactive tools</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cobalt font-mono font-bold">✓</span>
+                                    <span>Priority 30-day post-launch support &amp; Slack/WhatsApp</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="openProjectInquiry({ tier: 'Flagship Digital World (₹50,000+)', budget: '₹50,000+' })" class="mt-8 w-full py-3.5 rounded-full studio-elevated hover:border-blue-500 text-xs sm:text-sm font-semibold text-main hover:text-cobalt transition">
+                            Select Flagship (₹50,000+) →
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. INTERACTIVE REAL-TIME PROJECT COST & TIMELINE ESTIMATOR ==================== -->
+        <section id="estimator" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="max-w-2xl mb-10 reveal-up">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        06 / INTERACTIVE SCOPE &amp; QUOTE CALCULATOR
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                        Real-Time Project <span class="font-serif italic font-normal text-cobalt">Cost &amp; Timeline</span> Estimator
+                    </h2>
+                    <p class="text-sm text-sec mt-2.5">
+                        Configure your project category, page count (1–15), and specialized capabilities to generate an instant INR estimate and delivery timeline.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start reveal-up">
+                    <!-- Left Controls (7 cols) -->
+                    <div class="lg:col-span-7 studio-card rounded-2xl p-6 sm:p-8 space-y-7">
+                        <!-- Step 1: Project Category -->
+                        <div>
+                            <label class="block font-mono text-[11px] tracking-wider uppercase text-cobalt font-semibold mb-3">
+                                1. Select Project Category
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="estTypeGroup">
+                                <button type="button" onclick="setEstType('Brand Website', 14000, this)" class="est-type-btn px-4 py-3 rounded-xl text-xs font-semibold btn-studio-solid text-left">
+                                    <div class="font-bold">Brand Website</div>
+                                    <div class="font-mono text-[10px] opacity-85 mt-0.5">Agency / Corporate / B2B</div>
+                                </button>
+                                <button type="button" onclick="setEstType('E-Commerce Store', 22000, this)" class="est-type-btn px-4 py-3 rounded-xl text-xs font-medium studio-elevated text-main hover:border-blue-500 text-left transition">
+                                    <div class="font-bold">E-Commerce Store</div>
+                                    <div class="font-mono text-[10px] text-mut mt-0.5">D2C Storefront &amp; Checkout</div>
+                                </button>
+                                <button type="button" onclick="setEstType('SaaS / Web App', 24000, this)" class="est-type-btn px-4 py-3 rounded-xl text-xs font-medium studio-elevated text-main hover:border-blue-500 text-left transition">
+                                    <div class="font-bold">SaaS / Web App</div>
+                                    <div class="font-mono text-[10px] text-mut mt-0.5">Product UI &amp; Interactive Flows</div>
+                                </button>
+                                <button type="button" onclick="setEstType('Portfolio / Personal Brand', 13000, this)" class="est-type-btn px-4 py-3 rounded-xl text-xs font-medium studio-elevated text-main hover:border-blue-500 text-left transition">
+                                    <div class="font-bold">Portfolio / Personal Brand</div>
+                                    <div class="font-mono text-[10px] text-mut mt-0.5">Founder / Creator Digital World</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Page Count Slider (1 to 15) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label for="estPageSlider" class="font-mono text-[11px] tracking-wider uppercase text-cobalt font-semibold">
+                                    2. Custom Pages / Views (1 to 15)
+                                </label>
+                                <span id="estPageLabel" class="px-3 py-1 rounded-full badge-cobalt font-mono text-xs font-semibold">
+                                    6 Pages
+                                </span>
+                            </div>
+                            <input id="estPageSlider" type="range" min="1" max="15" value="6" oninput="recalcEstimate()" class="cobalt-slider">
+                            <div class="flex justify-between font-mono text-[10px] text-mut mt-2">
+                                <span>1 Page</span>
+                                <span>8 Pages (Growth)</span>
+                                <span>15 Pages (Flagship)</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: 6 Add-on Feature Switches -->
+                        <div>
+                            <label class="block font-mono text-[11px] tracking-wider uppercase text-cobalt font-semibold mb-3">
+                                3. Toggle Specialized Add-On Features
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" data-addon="Custom 3D / Motion Choreography" data-price="6500" onclick="toggleAddon(this)" class="est-addon-btn active px-4 py-3 rounded-xl text-left border border-blue-500 bg-blue-600/10 transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Custom 3D/Motion Choreography</div>
+                                        <div class="font-mono text-[10px] text-cobalt">+ ₹6,500</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md bg-blue-600 text-white text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+
+                                <button type="button" data-addon="Light & Dark Mode System" data-price="3500" onclick="toggleAddon(this)" class="est-addon-btn active px-4 py-3 rounded-xl text-left border border-blue-500 bg-blue-600/10 transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Light &amp; Dark Mode System</div>
+                                        <div class="font-mono text-[10px] text-cobalt">+ ₹3,500</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md bg-blue-600 text-white text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+
+                                <button type="button" data-addon="Razorpay / Payment Gateway" data-price="5500" onclick="toggleAddon(this)" class="est-addon-btn px-4 py-3 rounded-xl text-left studio-elevated transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Razorpay / Payment Gateway</div>
+                                        <div class="font-mono text-[10px] text-mut">+ ₹5,500</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md border border-line text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+
+                                <button type="button" data-addon="Technical SEO & Speed Pack" data-price="4000" onclick="toggleAddon(this)" class="est-addon-btn px-4 py-3 rounded-xl text-left studio-elevated transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Technical SEO &amp; Speed Pack</div>
+                                        <div class="font-mono text-[10px] text-mut">+ ₹4,000</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md border border-line text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+
+                                <button type="button" data-addon="Copywriting & Brand Messaging" data-price="4500" onclick="toggleAddon(this)" class="est-addon-btn px-4 py-3 rounded-xl text-left studio-elevated transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Copywriting &amp; Brand Messaging</div>
+                                        <div class="font-mono text-[10px] text-mut">+ ₹4,500</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md border border-line text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+
+                                <button type="button" data-addon="Priority 7-Day Rush Delivery" data-price="6000" onclick="toggleAddon(this)" class="est-addon-btn px-4 py-3 rounded-xl text-left studio-elevated transition flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-main">Priority 7-Day Rush Delivery</div>
+                                        <div class="font-mono text-[10px] text-mut">+ ₹6,000</div>
+                                    </div>
+                                    <span class="addon-check w-5 h-5 rounded-md border border-line text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Estimate Summary Card (5 cols) -->
+                    <div class="lg:col-span-5 studio-card rounded-2xl p-6 sm:p-8 border-blue-500/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-[11px] tracking-widest text-cobalt uppercase font-semibold">ESTIMATED INVESTMENT</span>
+                                <span id="estTimelineBadge" class="px-2.5 py-0.5 rounded-full badge-cobalt font-mono text-[10px] font-semibold">
+                                    11 DAYS DELIVERY
+                                </span>
+                            </div>
+
+                            <div class="my-4">
+                                <div id="estTotalDisplay" class="font-sans font-extrabold text-4xl sm:text-5xl tracking-tight text-main">
+                                    ₹35,000
+                                </div>
+                                <div id="estTierMatch" class="font-mono text-xs text-cobalt mt-1.5">
+                                    Aligned with Growth Studio Tier
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl studio-elevated space-y-2.5 text-xs my-6">
+                                <div class="flex justify-between">
+                                    <span class="text-sec">Category</span>
+                                    <span id="estSummaryType" class="font-semibold text-main">Brand Website</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sec">Page Scope</span>
+                                    <span id="estSummaryPages" class="font-semibold text-main">6 Custom Pages</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sec">Payment Split</span>
+                                    <span class="font-mono text-[11px] text-main">50% Kick-Off / 50% Launch</span>
+                                </div>
+                                <div class="pt-2 border-t border-line">
+                                    <span class="text-sec block mb-1">Configured Add-Ons:</span>
+                                    <span id="estSummaryAddons" class="font-mono text-[11px] text-cobalt leading-relaxed block">
+                                        Custom 3D / Motion Choreography, Light &amp; Dark Mode System
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="sendEstimateToBrief()" class="w-full btn-studio-solid py-3.5 rounded-full text-xs sm:text-sm font-semibold">
+                            Lock In This Quote &amp; Start Brief →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. INTERACTIVE 14-DAY EXECUTION ROADMAP ==================== -->
+        <section id="process" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="max-w-2xl mb-10 reveal-up">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        07 / INTERACTIVE DELIVERY ROADMAP
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                        14-Day Precision <span class="font-serif italic font-normal text-cobalt">Execution Sprint</span>
+                    </h2>
+                    <p class="text-sm text-sec mt-2.5">
+                        Click any sprint phase below to inspect exact milestones, review checkpoints, and client deliverables.
+                    </p>
+                </div>
+
+                <!-- Interactive Phase Selector Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 reveal-up" id="roadmapPills">
+                    <button onclick="selectRoadmapPhase(0, this)" class="rm-pill studio-card rounded-2xl p-5 text-left border-2 border-blue-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-mono text-[10px] font-semibold mb-3">DAYS 01–02</span>
+                        <div class="font-sans font-bold text-base text-main">01. Discovery &amp; Wireframes</div>
+                        <div class="font-mono text-[11px] text-cobalt mt-1">Strategy &amp; Funnel Architecture</div>
+                    </button>
+                    <button onclick="selectRoadmapPhase(1, this)" class="rm-pill studio-card rounded-2xl p-5 text-left">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px] font-semibold mb-3">DAYS 03–06</span>
+                        <div class="font-sans font-bold text-base text-main">02. Visual UI &amp; Design System</div>
+                        <div class="font-mono text-[11px] text-mut mt-1">Typography, Tokens &amp; Prototypes</div>
+                    </button>
+                    <button onclick="selectRoadmapPhase(2, this)" class="rm-pill studio-card rounded-2xl p-5 text-left">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px] font-semibold mb-3">DAYS 07–11</span>
+                        <div class="font-sans font-bold text-base text-main">03. Full-Stack Engineering</div>
+                        <div class="font-mono text-[11px] text-mut mt-1">Clean Code, Motion &amp; APIs</div>
+                    </button>
+                    <button onclick="selectRoadmapPhase(3, this)" class="rm-pill studio-card rounded-2xl p-5 text-left">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px] font-semibold mb-3">DAYS 12–14</span>
+                        <div class="font-sans font-bold text-base text-main">04. QA, Speed Audit &amp; Launch</div>
+                        <div class="font-mono text-[11px] text-mut mt-1">99+ Lighthouse &amp; Global CDN</div>
+                    </button>
+                </div>
+
+                <!-- Active Phase Deliverable Panel -->
+                <div id="roadmapDetailCard" class="studio-card rounded-2xl p-6 sm:p-8 reveal-up">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-2.5">
+                            <span id="rmPhaseTag" class="font-mono text-[11px] tracking-widest text-cobalt uppercase font-semibold">
+                                PHASE 01 // DAYS 01–02
+                            </span>
+                            <h3 id="rmPhaseTitle" class="font-sans font-extrabold text-2xl text-main">
+                                Discovery, Positioning &amp; Conversion Wireframes
+                            </h3>
+                            <p id="rmPhaseDesc" class="text-sm text-sec leading-relaxed">
+                                We kick off with a focused 30-minute founder alignment call to map your ideal customer journey, define persuasive messaging hooks, and lock structural page wireframes before a single line of code is written.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 studio-elevated rounded-xl p-5 space-y-2.5">
+                            <div class="font-mono text-[10px] tracking-wider uppercase text-cobalt font-semibold">
+                                CLIENT DELIVERABLES AT THIS MILESTONE
+                            </div>
+                            <ul id="rmPhaseDeliverables" class="space-y-2 text-xs sm:text-sm text-main">
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Brand Positioning &amp; Conversion Sitemap</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Interactive Low-Fidelity Page Wireframes</li>
+                                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> Technical Stack &amp; Integration Blueprint</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. FOUNDER PROOF & VERIFIED CLIENT RESULTS ==================== -->
+        <section class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto reveal-up">
+                <div class="mb-12">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        08 / FOUNDER PROOF &amp; MEASURABLE ROI
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                        Outcomes Engineered for <span class="font-serif italic font-normal text-cobalt">Scaling Founders</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Founder 1: Bengaluru -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md badge-cobalt font-mono text-[10px] font-bold">+185% LEAD CONVERSION</span>
+                                <span class="font-mono text-[10px] text-mut">BENGALURU</span>
+                            </div>
+                            <p class="text-sm text-main leading-relaxed">
+                                “Ayush rebuilt our flagship storefront in 11 days. Within three weeks of going live, inbound B2B wholesale inquiries jumped 185% and investors immediately remarked on how sharp our brand looked.”
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full badge-cobalt font-sans font-bold text-xs flex items-center justify-center">RV</div>
+                            <div>
+                                <div class="font-sans font-bold text-sm text-main">Rohan Verma</div>
+                                <div class="text-xs text-sec">Founder, Kova Botanics (Bengaluru)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Founder 2: Delhi NCR -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md badge-cobalt font-mono text-[10px] font-bold">0.6s LOAD TIME</span>
+                                <span class="font-mono text-[10px] text-mut">DELHI NCR</span>
+                            </div>
+                            <p class="text-sm text-main leading-relaxed">
+                                “We needed a web presence that justified enterprise pricing without 3-month agency delays. AYUSH — DIGITAL WORLD shipped a 0.6s Light/Dark SaaS site that doubled our qualified demo calls.”
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full badge-cobalt font-sans font-bold text-xs flex items-center justify-center">AM</div>
+                            <div>
+                                <div class="font-sans font-bold text-sm text-main">Ananya Malhotra</div>
+                                <div class="text-xs text-sec">Co-Founder, MetricFlow AI (Gurugram)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Founder 3: Mumbai -->
+                    <div class="studio-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md badge-cobalt font-mono text-[10px] font-bold">₹42L PIPELINE GENERATED</span>
+                                <span class="font-mono text-[10px] text-mut">MUMBAI</span>
+                            </div>
+                            <p class="text-sm text-main leading-relaxed">
+                                “Working directly with Ayush saved us weeks of back-and-forth. Every micro-interaction feels intentional, mobile speed is spotless, and the new site directly helped us close ₹42L in Q1 client retainers.”
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-line flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full badge-cobalt font-sans font-bold text-xs flex items-center justify-center">KS</div>
+                            <div>
+                                <div class="font-sans font-bold text-sm text-main">Kabir Singhania</div>
+                                <div class="text-xs text-sec">Managing Partner, Atelier North (Mumbai)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 12. INTERACTIVE FAQ ACCORDION (7 HIGH-VALUE QUESTIONS) ==================== -->
+        <section id="faq" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[960px] mx-auto reveal-up">
+                <div class="text-center mb-12">
+                    <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                        09 / FREQUENTLY ASKED QUESTIONS
+                    </span>
+                    <h2 class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight text-main">
+                        Everything You Need to Know <span class="font-serif italic font-normal text-cobalt">Before We Start</span>
+                    </h2>
+                </div>
+
+                <div class="space-y-3.5" id="faqContainer">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item open studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">1. How do payment milestones work for ₹20,000 – ₹50,000+ projects?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Every commission follows a transparent 50/50 milestone structure: 50% advance to lock your sprint slot on our calendar and initiate Discovery &amp; UI Design, and the remaining 50% only after you review and approve the staging build prior to live domain launch. UPI, NEFT/IMPS, Razorpay, and international Stripe transfers are supported.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">2. Do I get 100% ownership of the source code and design assets?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Yes, 100%. Upon final milestone completion, we transfer the full clean Git repository, all production HTML/React/CSS source files, custom SVG illustrations, and design tokens directly to you. There are zero proprietary lock-ins or forced monthly maintenance fees.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">3. How many design and engineering revisions are included?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                We work iteratively with live staging links at Days 2, 6, and 11 so you see real progress continuously. All packages include 3 structured rounds of refinements covering typography, layout spacing, copy polish, and interactive motion tuning until you are thrilled with every pixel.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">4. Do you handle domain connection, SSL certificates, and cloud hosting setup?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Completely. Whether your domain is registered on GoDaddy, Namecheap, Hostinger, or Cloudflare, we configure DNS records, provision auto-renewing SSL certificates, and deploy your site on high-speed global edge networks (Netlify or Vercel) with zero downtime.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">5. What happens after my website goes live? Is post-launch support included?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Every project includes dedicated post-launch support (15 days for Launchpad, 30 days for Growth Studio and Flagship) covering text/image updates, analytics verification, and instant bug resolution. Optional monthly growth retainers are also available if you want ongoing feature additions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">6. Can you deliver faster than 14 days if we have an urgent product launch or investor pitch?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Yes. Launchpad websites ship in 7 days by default, and we offer a Priority 7-Day Rush Delivery option for Growth Studio builds when you have an upcoming investor demo, ad campaign, or product drop.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 7 -->
+                    <div class="faq-item studio-card rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4">
+                            <span class="font-sans font-bold text-sm sm:text-base text-main">7. Why invest ₹20k–₹50k+ here instead of hiring a ₹5k freelancer?</span>
+                            <svg class="faq-chevron w-4 h-4 text-cobalt shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer px-5 sm:px-6">
+                            <p class="pb-5 text-xs sm:text-sm text-sec leading-relaxed">
+                                Your website is your 24/7 flagship salesperson. A slow, generic ₹5k template immediately signals low credibility to high-value customers and investors—costing you far more in lost deals. Closing just one or two clients from a high-trust, 99-PageSpeed flagship site pays back your entire studio investment multiple times over.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 13. CLOSING HIGH-CONVERSION CTA BANNER ==================== -->
+        <section class="py-16 sm:py-20 px-5 sm:px-8 border-t border-line">
+            <div class="max-w-[1240px] mx-auto">
+                <div class="studio-card rounded-2xl p-8 sm:p-12 border-blue-500/40 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal-up">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase font-semibold block mb-2">
+                            2 CLIENT SLOTS OPEN • DIRECT FOUNDER EXECUTION
+                        </span>
+                        <h2 class="font-sans font-extrabold text-2xl sm:text-4xl tracking-tight text-main leading-tight">
+                            Ready to build a digital flagship that commands <span class="font-serif italic font-normal text-cobalt">instant market authority?</span>
+                        </h2>
+                        <p class="text-sm text-sec mt-2.5">
+                            Lock in your sprint today. Fixed ₹20,000–₹50,000+ tiers, 99+ Lighthouse performance, and 1-on-1 collaboration from Day 1 to launch.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)' })" class="btn-studio-solid px-7 py-3.5 rounded-full text-sm font-semibold">
+                            Book Discovery Call →
+                        </button>
+                        <a href="#estimator" class="px-6 py-3.5 rounded-full studio-elevated text-sm font-semibold text-main hover:text-cobalt transition">
+                            Calculate Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 14. COMPREHENSIVE STUDIO FOOTER ==================== -->
+    <footer class="border-t border-line py-12 px-5 sm:px-8">
+        <div class="max-w-[1240px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-line">
+                <!-- Brand Column -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-sans font-extrabold text-sm flex items-center justify-center">A</span>
+                        <span class="font-sans font-extrabold text-base tracking-tight text-main">AYUSH — DIGITAL WORLD</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sec max-w-sm leading-relaxed">
+                        Flagship creative engineering and web development studio crafting sub-second, high-conversion digital flagships for ambitious founders and brands.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-cobalt font-mono text-[10px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>STUDIO STATUS: ACCEPTING ₹20K–₹50K+ PROJECTS</span>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="md:col-span-3 space-y-2.5">
+                    <div class="font-mono text-[11px] tracking-wider uppercase text-main font-semibold">Studio Directory</div>
+                    <ul class="space-y-2 text-xs text-sec">
+                        <li><a href="#work" class="hover:text-cobalt transition">Verified Deployments</a></li>
+                        <li><a href="#capabilities" class="hover:text-cobalt transition">Full-Stack Capabilities</a></li>
+                        <li><a href="#compare" class="hover:text-cobalt transition">Studio vs. Freelancers</a></li>
+                        <li><a href="#pricing" class="hover:text-cobalt transition">Pricing (₹20k–₹50k+)</a></li>
+                        <li><a href="#estimator" class="hover:text-cobalt transition">Quote Estimator</a></li>
+                        <li><a href="#faq" class="hover:text-cobalt transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Live Deployed Builds -->
+                <div class="md:col-span-4 space-y-2.5">
+                    <div class="font-mono text-[11px] tracking-wider uppercase text-main font-semibold">Real Live Portfolios</div>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>
+                            <a href="https://ayush-nova7portfolio1.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-sec hover:text-cobalt transition inline-flex items-center gap-1.5 font-mono">
+                                <span>https://ayush-nova7portfolio1.netlify.app/ ↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://ayushverseportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-sec hover:text-cobalt transition inline-flex items-center gap-1.5 font-mono">
+                                <span>https://ayushverseportfolio.netlify.app/ ↗</span>
+                            </a>
+                        </li>
+                        <li class="pt-1">
+                            <button onclick="openProjectInquiry({ tier: 'Growth Studio (₹35,000)' })" class="text-cobalt font-semibold hover:underline">
+                                Start a Project Brief →
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mut">
+                <div>© 2026 AYUSH — DIGITAL WORLD. Engineered in New Delhi for Global Clients.</div>
+                <div class="flex items-center gap-5 font-mono text-[11px]">
+                    <button onclick="toggleStudioTheme()" class="hover:text-cobalt transition">Switch Theme [T]</button>
+                    <button onclick="replayPreloader()" class="hover:text-cobalt transition">Replay Intro</button>
+                    <a href="#top" class="hover:text-cobalt transition">Back to Top ↑</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: LIVE SITE INSPECTOR ==================== -->
+    <div id="caseModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md">
+        <div class="studio-card max-w-4xl w-full rounded-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-5 sm:px-7 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span id="cmCategory" class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold block">LIVE DEPLOYMENT</span>
+                    <h3 id="cmTitle" class="font-sans font-bold text-lg sm:text-xl text-main truncate">Project Title</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="inline-flex p-1 rounded-full studio-elevated">
+                        <button id="tabOverviewBtn" onclick="switchInspectorTab('overview')" class="px-3 py-1 rounded-full text-xs font-semibold btn-studio-solid">
+                            Engineering Teardown
+                        </button>
+                        <button id="tabLiveFrameBtn" onclick="switchInspectorTab('live')" class="px-3 py-1 rounded-full text-xs font-medium text-sec hover:text-main transition">
+                            Live Iframe Preview
+                        </button>
+                    </div>
+                    <button onclick="closeCaseStudy()" aria-label="Close Inspector" class="w-8 h-8 rounded-full studio-elevated flex items-center justify-center text-sec hover:text-main transition font-bold">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-7 overflow-y-auto flex-1">
+                <div id="inspectorOverviewView" class="space-y-6">
+                    <p id="cmDesc" class="text-sm sm:text-base text-sec leading-relaxed"></p>
+                    <div id="cmMetrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    <div>
+                        <div class="font-mono text-[11px] tracking-wider uppercase text-cobalt font-semibold mb-3">
+                            ARCHITECTURE &amp; UI/UX BREAKDOWN
+                        </div>
+                        <ul id="cmHighlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-main"></ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1" id="cmTags"></div>
+                </div>
+
+                <div id="inspectorLiveView" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl studio-elevated font-mono text-[11px]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <button onclick="reloadInspectorFrame()" title="Reload Preview" class="px-2 py-0.5 rounded bg-blue-600/15 text-cobalt font-semibold hover:bg-blue-600/25 transition shrink-0">
+                                ↻ Reload
+                            </button>
+                            <span id="cmUrlDisplay" class="text-sec truncate">https://...</span>
+                        </div>
+                        <a id="cmFrameFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="text-cobalt font-semibold hover:underline shrink-0">
+                            Open External Tab ↗
+                        </a>
+                    </div>
+                    <div class="w-full h-[380px] sm:h-[440px] rounded-xl overflow-hidden border border-line bg-[#050508]">
+                        <iframe id="cmLiveIframe" src="about:blank" title="Live Website Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" class="w-full h-full border-0" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 sm:px-7 py-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <button onclick="closeCaseStudy()" class="px-4 py-2 rounded-full studio-elevated text-xs font-medium text-sec hover:text-main transition">
+                    Close
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="closeCaseStudy(); openProjectInquiry({ tier: 'Growth Studio (₹35,000)' });" class="px-4 py-2 rounded-full studio-elevated text-xs font-semibold text-main hover:text-cobalt transition">
+                        Build Something Like This
+                    </button>
+                    <a id="cmLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-studio-solid px-5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+                        <span>Visit Live Site ↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: TICKETED PROJECT BRIEF & DISCOVERY MODAL ==================== -->
+    <div id="inquiryModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="studio-card max-w-lg w-full rounded-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold block">AYUSH — DIGITAL WORLD</span>
+                    <h3 class="font-sans font-extrabold text-xl sm:text-2xl text-main">Start Your Project Brief</h3>
+                </div>
+                <button onclick="closeProjectInquiry()" aria-label="Close Brief Modal" class="w-8 h-8 rounded-full studio-elevated flex items-center justify-center text-sec hover:text-main transition font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <form id="projectForm" onsubmit="handleProjectSubmit(event)" class="space-y-4">
+                <!-- Investment Tier Auto-Fill Selector -->
+                <div>
+                    <label class="block font-mono text-[10px] tracking-wider text-cobalt uppercase font-semibold mb-1.5">
+                        1. Investment Tier
+                    </label>
+                    <div class="grid grid-cols-3 gap-2" id="budgetTierGroup">
+                        <button type="button" data-budget="₹20,000" onclick="selectModalBudget('₹20,000', this)" class="modal-bdg-btn px-2.5 py-2 rounded-xl text-xs font-medium studio-elevated text-sec hover:text-main transition">
+                            <div class="font-bold">₹20,000</div>
+                            <div class="font-mono text-[9px] opacity-80">Launchpad</div>
+                        </button>
+                        <button type="button" data-budget="₹35,000" onclick="selectModalBudget('₹35,000', this)" class="modal-bdg-btn px-2.5 py-2 rounded-xl text-xs font-semibold btn-studio-solid transition">
+                            <div class="font-bold">₹35,000</div>
+                            <div class="font-mono text-[9px] opacity-90">Growth Studio</div>
+                        </button>
+                        <button type="button" data-budget="₹50,000+" onclick="selectModalBudget('₹50,000+', this)" class="modal-bdg-btn px-2.5 py-2 rounded-xl text-xs font-medium studio-elevated text-sec hover:text-main transition">
+                            <div class="font-bold">₹50,000+</div>
+                            <div class="font-mono text-[9px] opacity-80">Flagship</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scope Summary Preview Box -->
+                <div id="modalScopePreviewBox" class="px-3.5 py-2.5 rounded-xl studio-elevated">
+                    <span class="font-mono text-[9px] tracking-wider uppercase text-cobalt font-semibold block">SELECTED SCOPE SNAPSHOT</span>
+                    <span id="modalScopeSummaryText" class="text-xs font-medium text-main">Growth Studio (₹35,000) • Up to 8 Custom Pages</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block font-mono text-[10px] text-mut uppercase mb-1">Your Name *</label>
+                        <input type="text" id="clientName" required placeholder="e.g., Rohan Verma" class="w-full px-3.5 py-2.5 rounded-xl bg-transparent border border-line focus:border-blue-500 focus:outline-none text-sm text-main">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[10px] text-mut uppercase mb-1">Brand / Company *</label>
+                        <input type="text" id="clientCompany" required placeholder="e.g., Kova Studio" class="w-full px-3.5 py-2.5 rounded-xl bg-transparent border border-line focus:border-blue-500 focus:outline-none text-sm text-main">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block font-mono text-[10px] text-mut uppercase mb-1">WhatsApp / Phone *</label>
+                        <input type="tel" id="clientPhone" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-transparent border border-line focus:border-blue-500 focus:outline-none text-sm text-main">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[10px] text-mut uppercase mb-1">Work Email *</label>
+                        <input type="email" id="clientEmail" required placeholder="founder@brand.com" class="w-full px-3.5 py-2.5 rounded-xl bg-transparent border border-line focus:border-blue-500 focus:outline-none text-sm text-main">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[10px] text-mut uppercase mb-1">Project Goals &amp; Target Launch *</label>
+                    <textarea id="clientNotes" rows="3" required placeholder="Share your goals, page requirements, and preferred launch timeline..." class="w-full px-3.5 py-2.5 rounded-xl bg-transparent border border-line focus:border-blue-500 focus:outline-none text-sm text-main"></textarea>
+                </div>
+
+                <button type="submit" class="w-full btn-studio-solid py-3.5 rounded-full text-sm font-semibold">
+                    Generate Project Ticket &amp; Submit →
+                </button>
+            </form>
+
+            <!-- Ticket Confirmation Screen with One-Click Copy Summary -->
+            <div id="projectConfirmation" class="hidden py-5 text-center space-y-4">
+                <div class="w-12 h-12 mx-auto rounded-full badge-cobalt flex items-center justify-center font-bold text-lg">
+                    ✓
+                </div>
+                <div>
+                    <span id="refIdBadge" class="px-3 py-1 rounded-full badge-cobalt font-mono text-[11px] font-semibold">
+                        #ADW-2026
+                    </span>
+                    <h4 class="font-sans font-extrabold text-xl text-main mt-3">Discovery Ticket Reserved</h4>
+                </div>
+                <p id="confirmationText" class="text-xs sm:text-sm text-sec leading-relaxed"></p>
+
+                <div class="p-3.5 rounded-xl studio-elevated text-left font-mono text-[11px] text-sec space-y-1" id="ticketSummaryBlock"></div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <button id="copyTicketBtn" type="button" onclick="copyTicketSummary()" class="btn-studio-solid px-5 py-2.5 rounded-full text-xs font-semibold">
+                        Copy Ticket Summary
+                    </button>
+                    <button type="button" onclick="resetProjectInquiry()" class="px-5 py-2.5 rounded-full studio-elevated text-xs font-semibold text-main hover:text-cobalt transition">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT: THEME ENGINE, CANVAS, PRELOADER, ESTIMATOR & MODALS ==================== -->
+    <script>
+        // ============================================================
+        // 1. LIGHT & DARK THEME ENGINE + SYNCED COBALT CONSTELLATION CANVAS
+        // ============================================================
+        function setStudioTheme(mode) {
+            const html = document.documentElement;
+            const lightBtn = document.getElementById('btnLightMode');
+            const darkBtn = document.getElementById('btnDarkMode');
+
+            if (mode === 'dark') {
+                html.classList.add('dark');
+                darkBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm transition-all duration-200';
+                lightBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all duration-200';
+            } else {
+                html.classList.remove('dark');
+                lightBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm transition-all duration-200';
+                darkBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-all duration-200';
+            }
+            localStorage.setItem('ayush-digital-world-theme', mode);
+        }
+
+        function toggleStudioTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            setStudioTheme(isDark ? 'light' : 'dark');
+        }
+
+        const savedTheme = localStorage.getItem('ayush-digital-world-theme') || 'dark';
+        setStudioTheme(savedTheme);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                toggleStudioTheme();
+            }
+            if (e.key === 'Escape') {
+                closeCaseStudy();
+                closeProjectInquiry();
+            }
+        });
+
+        // Interactive Cobalt Constellation Particle Network (strictly Cobalt Blue)
+        (function initCobaltCanvas() {
+            const canvas = document.getElementById('cobaltMeshCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0;
+            let nodes = [];
+            const pointer = { x: -9999, y: -9999 };
+
+            function resizeCanvas() {
+                const parent = canvas.parentElement;
+                width = canvas.width = parent.offsetWidth;
+                height = canvas.height = parent.offsetHeight;
+                const count = Math.min(46, Math.max(22, Math.floor(width / 30)));
+                nodes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.6 + 1.1
+                }));
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                pointer.x = e.clientX - rect.left;
+                pointer.y = e.clientY - rect.top;
+            });
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                const isDark = document.documentElement.classList.contains('dark');
+                const dotColor = isDark ? 'rgba(59, 130, 246, 0.65)' : 'rgba(37, 99, 235, 0.45)';
+                const lineRgb = isDark ? '59, 130, 246' : '37, 99, 235';
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > width) n.vx *= -1;
+                    if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = dotColor;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const m = nodes[j];
+                        const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                        if (dist < 135) {
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(m.x, m.y);
+                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * 0.22})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+
+                    const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+                    if (pDist < 170) {
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - pDist / 170) * 0.38})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            resizeCanvas();
+            draw();
+        })();
+
+        // ============================================================
+        // 2. FAST ARCHITECTURAL SPLIT-CURTAIN PRELOADER (~1.2s)
+        // ============================================================
+        const preloader = document.getElementById('studioPreloader');
+        const loaderBar = document.getElementById('loaderBar');
+        const loaderPercent = document.getElementById('loaderPercent');
+        const loaderStatus = document.getElementById('loaderStatus');
+        let loaderInterval = null;
+
+        function startPreloader() {
+            preloader.ctttlassList.remove('hidden', 'curtain-open');
+            let progress = 0;
+            loaderBar.style.width = '0%';
+            loaderPercent.innerText = '0%';
+            loaderStatus.innerText = 'INITIALIZING STUDIO';
+
+            clearInterval(loaderInterval);
+            loaderInterval = setInterval(() => {
+                progress = Math.min(100, progress + 14);
+                loaderBar.style.width = progress + '%';
+                loaderPercent.innerText = progress + '%';
+
+                if (progress >= 45 && progress < 85) {
+                    loaderStatus.innerText = 'LOADING LIVE DEPLOYMENTS';
+                } else if (progress >= 85) {
+                    loaderStatus.innerText = 'ENTERING DIGITAL WORLD';
+                }
+
+                if (progress >= 100) {
+                    clearInterval(loaderInterval);
+                    setTimeout(() => dismissPreloader(false), 140);
+                }
+            }, 55);
+        }
+
+        function dismissPreloader(instant) {
+            clearInterval(loaderInterval);
+            preloader.classList.add('curtain-open');
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, instant ? 320 : 700);
+        }
+
+        function replayPreloader() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startPreloader();
+        }
+
+        window.addEventListener('DOMContentLoaded', startPreloader);
+
+        // ============================================================
+        // 3. STUDIO BLUEPRINT LAYER SWITCHER + VIEWPORT PREVIEW TOGGLES
+        // ============================================================
+        const BLUEPRINT_LAYERS = [
+            {
+                title: 'Editorial Typography & Spatial Grid',
+                desc: 'Disciplined Black, White & Electric Cobalt hierarchy engineered so high-ticket buyers trust your brand in under 3 seconds.',
+                tag: 'BENCHMARK: ZERO TEMPLATE BLOAT • FULL RESPONSIVE PARITY'
+            },
+            {
+                title: 'Sub-Second Edge Delivery & 99+ Core Vitals',
+                desc: 'Clean semantic HTML5, GPU-composited animations, and global CDN caching delivering instant First Contentful Paint under 0.7s.',
+                tag: 'BENCHMARK: 99/100 LIGHTHOUSE • ZERO LAYOUT SHIFT'
+            },
+            {
+                title: 'Conversion-Engineered Buyer Funnel',
+                desc: 'Interactive quote calculators, proof-backed case studies, and direct WhatsApp/brief triggers that turn traffic into ₹20k–₹50k+ deals.',
+                tag: 'BENCHMARK: HIGH-INTENT CAPTURE • DIRECT FOUNDER ACCESS'
+            }
+        ];
+
+        function setBlueprintLayer(idx, btnEl) {
+            const item = BLUEPRINT_LAYERS[idx];
+            if (!item) return;
+            document.getElementById('bpTitle').innerText = item.title;
+            document.getElementById('bpDesc').innerText = item.desc;
+            document.getElementById('bpTag').innerText = item.tag;
+
+            document.querySelectorAll('.bp-btn').forEach(b => {
+                b.className = 'bp-btn px-2 py-0.5 rounded font-mono text-[10px] font-medium studio-card text-sec hover:text-main';
+            });
+            btnEl.className = 'bp-btn px-2 py-0.5 rounded font-mono text-[10px] font-semibold btn-studio-solid';
+        }
+
+        function setProjectViewport(projIdx, mode, btnEl) {
+            const frame = document.getElementById(`projFrame${projIdx}`);
+            if (!frame) return;
+
+            document.querySelectorAll(`.vp-btn-${projIdx}`).forEach(b => {
+                b.className = `vp-btn-${projIdx} px-2.5 py-1 rounded-full font-mono text-[10px] font-medium text-sec hover:text-main`;
+            });
+            btnEl.className = `vp-btn-${projIdx} px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold btn-studio-solid`;
+
+            if (mode === 'mobile') {
+                frame.style.maxWidth = '330px';
+            } else {
+                frame.style.maxWidth = '100%';
+            }
+        }
+
+        // ============================================================
+        // 4. REAL DEPLOYED PROJECTS & LIVE SITE INSPECTOR MODAL
+        // ============================================================
+        const REAL_PROJECTS = [
+            {
+                cat: 'PROJECT 01 // CREATIVE DIRECTION, UI/UX & INTERACTIVE FRONTEND',
+                title: 'Ayush Nova7 Portfolio',
+                desc: 'Engineered as a high-contrast digital flagship showcasing spatial layout architecture, responsive mobile-first grids, and fluid 60fps micro-interactions—achieving a 99/100 Lighthouse performance score on Netlify.',
+                liveUrl: 'https://ayush-nova7portfolio1.netlify.app/',
+                metrics: [
+                    { v: '99 / 100', l: 'Lighthouse Perf' },
+                    { v: '60fps', l: 'Micro-Interactions' },
+                    { v: '100 / 100', l: 'SEO & Accessibility' }
+                ],
+                highlights: [
+                    'Custom spatial layout with sharp visual hierarchy',
+                    'Fluid micro-interactions & tactile hover states',
+                    'Responsive mobile-first grid across all screen widths',
+                    'Verified 99/100/100/100 audit deployed on Netlify CDN'
+                ],
+                tags: ['Creative Direction', 'UI/UX Architecture', 'Interactive Frontend', 'Netlify Edge']
+            },
+            {
+                cat: 'PROJECT 02 // BRAND IDENTITY, MOTION SYSTEM & CONVERSION SHOWCASE',
+                title: 'AyushVerse Portfolio',
+                desc: 'A cohesive personal brand universe combining high-contrast editorial typography, multi-section storytelling, and a conversion-engineered inquiry flow with sub-second initial load times.',
+                liveUrl: 'https://ayushverseportfolio.netlify.app/',
+                metrics: [
+                    { v: '< 0.7s', l: 'First Paint Speed' },
+                    { v: 'Editorial', l: 'Typography System' },
+                    { v: 'High-ROI', l: 'Conversion Funnel' }
+                ],
+                highlights: [
+                    'High-contrast editorial typography & clear visual pacing',
+                    'Multi-section storytelling tailored for prospective clients',
+                    'Conversion-engineered inquiry flow with zero friction',
+                    'Sub-second load time with clean semantic architecture'
+                ],
+                tags: ['Brand Identity', 'Motion System', 'High-Conversion Showcase', 'Sub-Second Load']
+            }
+        ];
+
+        let activeProjectUrl = '';
+
+        function openCaseStudy(idx, initialTab = 'overview') {
+            const item = REAL_PROJECTS[idx];
+            if (!item) return;
+
+            activeProjectUrl = item.liveUrl;
+            document.getElementById('cmCategory').innerText = item.cat;
+            document.getElementById('cmTitle').innerText = item.title;
+            document.getElementById('cmDesc').innerText = item.desc;
+
+            document.getElementById('cmMetrics').innerHTML = item.metrics.map(m => `
+                <div class="studio-elevated rounded-xl p-3.5 text-center">
+                    <div class="font-sans font-extrabold text-base text-cobalt">${m.v}</div>
+                    <div class="font-mono text-[10px] text-mut uppercase mt-0.5">${m.l}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('cmHighlights').innerHTML = item.highlights.map(h => `
+                <li class="studio-elevated rounded-xl p-3 flex items-start gap-2">
+                    <span class="text-cobalt font-mono font-bold">✓</span>
+                    <span>${h}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('cmTags').innerHTML = item.tags.map(t => `
+                <span class="px-2.5 py-1 rounded-md badge-cobalt font-mono text-[11px]">${t}</span>
+            `).join('');
+
+            document.getElementById('cmLiveLink').href = item.liveUrl;
+            document.getElementById('cmUrlDisplay').innerText = item.liveUrl;
+            document.getElementById('cmFrameFallbackLink').href = item.liveUrl;
+
+            switchInspectorTab(initialTab);
+
+            const modal = document.getElementById('caseModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function switchInspectorTab(tab) {
+            const overviewView = document.getElementById('inspectorOverviewView');
+            const liveView = document.getElementById('inspectorLiveView');
+            const overviewBtn = document.getElementById('tabOverviewBtn');
+            const liveBtn = document.getElementById('tabLiveFrameBtn');
+            const iframe = document.getElementById('cmLiveIframe');
+
+            if (tab === 'live') {
+                overviewView.classList.add('hidden');
+                liveView.classList.remove('hidden');
+                liveBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold btn-studio-solid';
+                overviewBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-sec hover:text-main transition';
+                if (iframe.src !== activeProjectUrl) {
+                    iframe.src = activeProjectUrl;
+                }
+            } else {
+                liveView.classList.add('hidden');
+                overviewView.classList.remove('hidden');
+                overviewBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold btn-studio-solid';
+                liveBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-sec hover:text-main transition';
+            }
+        }
+
+        function reloadInspectorFrame() {
+            const iframe = document.getElementById('cmLiveIframe');
+            if (activeProjectUrl) {
+                iframe.src = activeProjectUrl;
+            }
+        }
+
+        function closeCaseStudy() {
+            const modal = document.getElementById('caseModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('cmLiveIframe').src = 'about:blank';
+        }
+
+        // ============================================================
+        // 5. FILTERABLE ENGINEERING STANDARDS MATRIX
+        // ============================================================
+        const STACK_CATEGORIES = {
+            frontend: [
+                { code: 'FE // 01', title: 'React 19 & Next.js App Router', desc: 'Component-driven frontend architecture with zero-bloat bundle splitting and instant route transitions.' },
+                { code: 'FE // 02', title: 'Tailwind CSS & Design Tokens', desc: 'Strict CSS variable token systems supporting seamless Light & Dark theme parity across every view.' },
+                { code: 'FE // 03', title: 'GPU 60fps Motion Choreography', desc: 'Hardware-accelerated CSS transforms and RequestAnimationFrame canvas loops with zero main-thread jank.' },
+                { code: 'FE // 04', title: 'Fluid Multi-Breakpoint Grids', desc: 'Tested across iPhone SE, Android flagships, iPads, 14" laptops, and 4K ultrawide studio displays.' }
+            ],
+            performance: [
+                { code: 'PERF // 01', title: '99+ Lighthouse Guarantee', desc: 'Every production build is audited for Performance, Accessibility, Best Practices, and Technical SEO before launch.' },
+                { code: 'PERF // 02', title: 'Zero Cumulative Layout Shift', desc: 'Explicit aspect-ratio reservations and preloaded font subsets ensure rock-solid visual stability on load.' },
+                { code: 'PERF // 03', title: 'JSON-LD Schema & OpenGraph', desc: 'Rich search snippets, social preview cards, and clean semantic HTML5 landmarks for top Google indexing.' },
+                { code: 'PERF // 04', title: 'Next-Gen Asset Compression', desc: 'Inline crisp vector SVGs and lazy-loaded media pipelines keeping initial payload under 120KB.' }
+            ],
+            payments: [
+                { code: 'API // 01', title: 'Razorpay UPI, Cards & NetBanking', desc: 'Instant Indian payment gateway integration with webhook verification and automated receipt triggers.' },
+                { code: 'API // 02', title: 'International Stripe Checkout', desc: 'Multi-currency USD/EUR/GBP billing and subscription flows for global SaaS and agency clients.' },
+                { code: 'API // 03', title: 'WhatsApp & CRM Lead Routing', desc: 'Direct high-intent lead capture routed to your WhatsApp Business, HubSpot, or Notion CRM in real time.' },
+                { code: 'API // 04', title: 'Headless CMS & Dynamic Content', desc: 'Easy self-serve dashboards so your team can publish case studies, blogs, or products without touching code.' }
+            ],
+            hosting: [
+                { code: 'OPS // 01', title: 'Netlify & Vercel Global Edge', desc: 'Sub-50ms TTFB worldwide via automated Git CI/CD pipelines with instant atomic rollbacks.' },
+                { code: 'OPS // 02', title: 'Auto-Renewing TLS / SSL', desc: 'Enterprise-grade HTTPS encryption, HSTS headers, and DDoS mitigation configured out of the box.' },
+                { code: 'OPS // 03', title: '99.99% Uptime Architecture', desc: 'Serverless edge distribution eliminates single-point-of-failure shared hosting crashes during traffic spikes.' },
+                { code: 'OPS // 04', title: '100% Source Code Custody', desc: 'Complete Git repository ownership and clean documentation handed over upon final launch sign-off.' }
+            ]
+        };
+
+        function switchStackTab(key, btnEl) {
+            document.querySelectorAll('.stack-tab-btn').forEach(b => {
+                b.className = 'stack-tab-btn px-4 py-2 rounded-full text-xs font-medium studio-elevated text-sec hover:text-main transition';
+            });
+            if (btnEl) {
+                btnEl.className = 'stack-tab-btn px-4 py-2 rounded-full text-xs font-semibold btn-studio-solid';
+            }
+
+            const items = STACK_CATEGORIES[key] || STACK_CATEGORIES.frontend;
+            document.getElementById('stackMatrixGrid').innerHTML = items.map(item => `
+                <div class="studio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] tracking-widest text-cobalt uppercase font-semibold block mb-3">${item.code}</span>
+                        <h3 class="font-sans font-bold text-base text-main mb-2">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-sec leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-line font-mono text-[10px] text-cobalt">VERIFIED STUDIO STANDARD</div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // 6. INTERACTIVE REAL-TIME PROJECT COST & TIMELINE ESTIMATOR
+        // ============================================================
+        let estType = 'Brand Website';
+        let estBasePrice = 14000;
+
+        function setEstType(label, basePrice, btnEl) {
+            estType = label;
+            estBasePrice = basePrice;
+            document.querySelectorAll('.est-type-btn').forEach(b => {
+                b.className = 'est-type-btn px-4 py-3 rounded-xl text-xs font-medium studio-elevated text-main hover:border-blue-500 text-left transition';
+                const sub = b.querySelector('div:last-child');
+                if (sub) sub.className = 'font-mono text-[10px] text-mut mt-0.5';
+            });
+            btnEl.className = 'est-type-btn px-4 py-3 rounded-xl text-xs font-semibold btn-studio-solid text-left';
+            const activeSub = btnEl.querySelector('div:last-child');
+            if (activeSub) activeSub.className = 'font-mono text-[10px] opacity-85 mt-0.5';
+            recalcEstimate();
+        }
+
+        function toggleAddon(btnEl) {
+            btnEl.classList.toggle('active');
+            const isActive = btnEl.classList.contains('active');
+            const priceTag = btnEl.querySelector('div > div:last-child');
+            const checkBox = btnEl.querySelector('.addon-check');
+
+            if (isActive) {
+                btnEl.className = 'est-addon-btn active px-4 py-3 rounded-xl text-left border border-blue-500 bg-blue-600/10 transition flex items-center justify-between gap-2';
+                priceTag.className = 'font-mono text-[10px] text-cobalt';
+                checkBox.className = 'addon-check w-5 h-5 rounded-md bg-blue-600 text-white text-xs flex items-center justify-center font-bold';
+            } else {
+                btnEl.className = 'est-addon-btn px-4 py-3 rounded-xl text-left studio-elevated transition flex items-center justify-between gap-2';
+                priceTag.className = 'font-mono text-[10px] text-mut';
+                checkBox.className = 'addon-check w-5 h-5 rounded-md border border-line text-transparent text-xs flex items-center justify-center font-bold';
+            }
+            recalcEstimate();
+        }
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function recalcEstimate() {
+            const pages = parseInt(document.getElementById('estPageSlider').value, 10);
+            document.getElementById('estPageLabel').innerText = pages === 1 ? '1 Page' : `${pages} Pages`;
+
+            const pageCost = (pages - 1) * 2200;
+            let addonCost = 0;
+            const activeAddons = [];
+            let hasExpress = false;
+
+            document.querySelectorAll('.est-addon-btn.active').forEach(btn => {
+                addonCost += parseInt(btn.getAttribute('data-price'), 10);
+                const name = btn.getAttribute('data-addon');
+                activeAddons.push(name);
+                if (name.includes('Rush')) hasExpress = true;
+            });
+
+            const total = Math.max(20000, estBasePrice + pageCost + addonCost);
+            document.getElementById('estTotalDisplay').innerText = total >= 70000 ? '₹70,000+' : formatINR(total);
+
+            let tierLabel = 'Aligned with Launchpad Presence (₹20k)';
+            if (total >= 48000) {
+                tierLabel = 'Aligned with Flagship Digital World (₹50k+)';
+            } else if (total >= 30000) {
+                tierLabel = 'Aligned with Growth Studio Tier (₹35k)';
+            }
+            document.getElementById('estTierMatch').innerText = tierLabel;
+
+            const baseDays = Math.min(18, Math.max(7, 5 + Math.ceil(pages * 0.9) + Math.floor(activeAddons.length * 0.6)));
+            const finalDays = hasExpress ? 7 : baseDays;
+            document.getElementById('estTimelineBadge').innerText = `${finalDays} DAYS DELIVERY`;
+
+            document.getElementById('estSummaryType').innerText = estType;
+            document.getElementById('estSummaryPages').innerText = pages === 1 ? '1 Custom Page' : `${pages} Custom Pages`;
+            document.getElementById('estSummaryAddons').innerText = activeAddons.length > 0 ? activeAddons.join(', ') : 'Core Architecture Only';
+        }
+
+        function sendEstimateToBrief() {
+            const totalText = document.getElementById('estTotalDisplay').innerText;
+            const pagesText = document.getElementById('estSummaryPages').innerText;
+            const addonsText = document.getElementById('estSummaryAddons').innerText;
+            const timelineText = document.getElementById('estTimelineBadge').innerText;
+
+            let budgetBucket = '₹35,000';
+            const numeric = parseInt(totalText.replace(/[^\d]/g, ''), 10);
+            if (numeric <= 26000) budgetBucket = '₹20,000';
+            else if (numeric >= 48000) budgetBucket = '₹50,000+';
+
+            const scopeSnapshot = `${totalText} • ${estType} (${pagesText}) • ${timelineText}`;
+            const notesSummary = `Locked Quote: ${totalText} (${timelineText}) | Category: ${estType} (${pagesText}) | Add-Ons: ${addonsText}. Ready to discuss kickoff with Ayush.`;
+            openProjectInquiry({ budget: budgetBucket, scope: scopeSnapshot, notes: notesSummary });
+        }
+
+        // ============================================================
+        // 7. INTERACTIVE 14-DAY ROADMAP & FAQ ACCORDION
+        // ============================================================
+        const ROADMAP_PHASES = [
+            {
+                tag: 'PHASE 01 // DAYS 01–02',
+                title: 'Discovery, Positioning & Conversion Wireframes',
+                desc: 'We kick off with a focused 30-minute founder alignment call to map your ideal customer journey, define persuasive messaging hooks, and lock structural page wireframes before a single line of code is written.',
+                deliverables: [
+                    'Brand Positioning & Conversion Sitemap',
+                    'Interactive Low-Fidelity Page Wireframes',
+                    'Technical Stack & Integration Blueprint'
+                ]
+            },
+            {
+                tag: 'PHASE 02 // DAYS 03–06',
+                title: 'High-Craft Visual UI & Design System',
+                desc: 'We craft bespoke editorial typography, disciplined Black/White/Cobalt visual contrast, custom SVG iconography, and interactive desktop + mobile UI prototypes for your sign-off.',
+                deliverables: [
+                    'High-Fidelity Desktop & Mobile UI Screens',
+                    'Light & Dark Mode Color & Typography Tokens',
+                    'Custom SVG Brand Assets & Interactive States'
+                ]
+            },
+            {
+                tag: 'PHASE 03 // DAYS 07–11',
+                title: 'Full-Stack Engineering & Motion Choreography',
+                desc: 'Every approved screen is hand-engineered into clean, modular production code with 60fps micro-interactions, quote calculators, CMS/payment gateways, and real-time staging access.',
+                deliverables: [
+                    'Production Semantic Frontend & Motion System',
+                    'Razorpay / WhatsApp / Lead Capture Integrations',
+                    'Live Private Staging Link for Real-Time Review'
+                ]
+            },
+            {
+                tag: 'PHASE 04 // DAYS 12–14',
+                title: 'Cross-Device QA, 99+ Speed Audit & Global Launch',
+                desc: 'We stress-test every breakpoint, optimize Core Web Vitals for a 99+ Lighthouse score, configure SSL on your custom domain, and hand over full repository ownership.',
+                deliverables: [
+                    '99+ Lighthouse Performance & Technical SEO Audit',
+                    'Custom Domain DNS, SSL & Global CDN Deployment',
+                    'Full Source Code Repository + Post-Launch Support'
+                ]
+            }
+        ];
+
+        function selectRoadmapPhase(idx, btnEl) {
+            const p = ROADMAP_PHASES[idx];
+            if (!p) return;
+
+            document.querySelectorAll('.rm-pill').forEach(pill => {
+                pill.className = 'rm-pill studio-card rounded-2xl p-5 text-left';
+                const badge = pill.querySelector('span');
+                const sub = pill.querySelector('div:last-child');
+                if (badge) badge.className = 'inline-block px-2.5 py-0.5 rounded-md badge-cobalt font-mono text-[10px] font-semibold mb-3';
+                if (sub) sub.className = 'font-mono text-[11px] text-mut mt-1';
+            });
+
+            btnEl.className = 'rm-pill studio-card rounded-2xl p-5 text-left border-2 border-blue-500';
+            const activeBadge = btnEl.querySelector('span');
+            const activeSub = btnEl.querySelector('div:last-child');
+            if (activeBadge) activeBadge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-mono text-[10px] font-semibold mb-3';
+            if (activeSub) activeSub.className = 'font-mono text-[11px] text-cobalt mt-1';
+
+            document.getElementById('rmPhaseTag').innerText = p.tag;
+            document.getElementById('rmPhaseTitle').innerText = p.title;
+            document.getElementById('rmPhaseDesc').innerText = p.desc;
+            document.getElementById('rmPhaseDeliverables').innerHTML = p.deliverables.map(d => `
+                <li class="flex items-center gap-2"><span class="text-cobalt font-mono font-bold">✓</span> ${d}</li>
+            `).join('');
+        }
+
+        function toggleFaq(btnEl) {
+            const item = btnEl.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // ============================================================
+        // 8. TICKETED PROJECT BRIEF MODAL & COPY-TO-CLIPBOARD
+        // ============================================================
+        let selectedModalBudget = '₹35,000';
+        let lastTicketPlainText = '';
+
+        function selectModalBudget(budgetLabel, btnEl) {
+            selectedModalBudget = budgetLabel;
+            document.querySelectorAll('.modal-bdg-btn').forEach(b => {
+                b.className = 'modal-bdg-btn px-2.5 py-2 rounded-xl text-xs font-medium studio-elevated text-sec hover:text-main transition';
+            });
+            if (btnEl) {
+                btnEl.className = 'modal-bdg-btn px-2.5 py-2 rounded-xl text-xs font-semibold btn-studio-solid transition';
+            }
+            const defaultScopes = {
+                '₹20,000': 'Launchpad Presence (₹20,000) • Up to 4 Pages • 7-Day Delivery',
+                '₹35,000': 'Growth Studio (₹35,000) • Up to 8 Pages • 12-Day Delivery',
+                '₹50,000+': 'Flagship Digital World (₹50,000+) • Up to 15 Pages / App • 14-Day Sprint'
+            };
+            document.getElementById('modalScopeSummaryText').innerText = defaultScopes[budgetLabel] || budgetLabel;
+        }
+
+        function openProjectInquiry(options = {}) {
+            const modal = document.getElementById('inquiryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (options.budget) {
+                const matchBtn = document.querySelector(`.modal-bdg-btn[data-budget="${options.budget}"]`);
+                selectModalBudget(options.budget, matchBtn);
+            }
+            if (options.scope) {
+                document.getElementById('modalScopeSummaryText').innerText = options.scope;
+            }
+            if (options.notes) {
+                document.getElementById('clientNotes').value = options.notes;
+            } else if (options.tier) {
+                document.getElementById('clientNotes').value = `Interested in the ${options.tier} package. Please share availability for a discovery call.`;
+            }
+        }
+
+        function closeProjectInquiry() {
+            const modal = document.getElementById('inquiryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const company = document.getElementById('clientCompany').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const notes = document.getElementById('clientNotes').value.trim();
+            const scope = document.getElementById('modalScopeSummaryText').innerText;
+            const refNum = '#ADW-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('refIdBadge').innerText = refNum;
+            document.getElementById('projectForm').classList.add('hidden');
+            document.getElementById('projectConfirmation').classList.remove('hidden');
+            document.getElementById('confirmationText').innerText =
+                `Thank you, ${name} (${company}). Your brief has been assigned ${refNum}. Ayush will contact you via WhatsApp/Email (${phone}) within 12 hours.`;
+
+            document.getElementById('ticketSummaryBlock').innerHTML = `
+                <div><span class="text-cobalt font-semibold">TICKET:</span> ${refNum}</div>
+                <div><span class="text-cobalt font-semibold">CLIENT:</span> ${name} — ${company}</div>
+                <div><span class="text-cobalt font-semibold">CONTACT:</span> ${phone} | ${email}</div>
+                <div><span class="text-cobalt font-semibold">SCOPE:</span> ${scope}</div>
+            `;
+
+            lastTicketPlainText = `AYUSH — DIGITAL WORLD | Project Ticket ${refNum}\nClient: ${name} (${company})\nContact: ${phone} | ${email}\nTier & Scope: ${scope}\nNotes: ${notes}`;
+        }
+
+        function copyTicketSummary() {
+            if (!lastTicketPlainText) return;
+            const temp = document.createElement('textarea');
+            temp.value = lastTicketPlainText;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('copyTicketBtn');
+                btn.innerText = '✓ Copied to Clipboard';
+                setTimeout(() => { btn.innerText = 'Copy Ticket Summary'; }, 2200);
+            } catch (err) {
+                // Silent fallback
+            }
+            document.body.removeChild(temp);
+        }
+
+        function resetProjectInquiry() {
+            document.getElementById('projectForm').reset();
+            document.getElementById('projectConfirmation').classList.add('hidden');
+            document.getElementById('projectForm').classList.remove('hidden');
+            closeProjectInquiry();
+        }
+
+        // Initialize Default Matrix, Estimator, Spotlight Glow & Scroll Observer
+        window.addEventListener('DOMContentLoaded', () => {
+            switchStackTab('frontend', document.querySelector('.stack-tab-btn'));
+            recalcEstimate();
+
+            document.querySelectorAll('.studio-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+
+                    const tiltFrame = card.querySelector('.tilt-browser');
+                    if (tiltFrame) {
+                        const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+                        const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+                        tiltFrame.style.transform = `rotateX(${(-yPct * 5).toFixed(2)}deg) rotateY(${(xPct * 6).toFixed(2)}deg) translateY(-2px)`;
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    const tiltFrame = card.querySelector('.tilt-browser');
+                    if (tiltFrame) {
+                        tiltFrame.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+                    }
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
+    <!-- ===================================================================== -->
+    <!-- 👇 4-LAYER SAFEST JAVASCRIPT SECURITY + EMAILJS TRACKER 👇            -->
+    <!-- ===================================================================== -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Apni EmailJS Public Key yahan dalein
+            emailjs.init({
+                publicKey: "YOUR_PUBLIC_KEY",
+            });
+
+            const STUDIO_ID = "NEX7-2026";
+            const OWNER_EMAIL = "ayush.singh.20137@gmail.com";
+            let lastAlertTime = 0;
+
+            function triggerToast(message) {
+                const toast = document.getElementById("sec-toast");
+                toast.textContent = message;
+                toast.classList.add("visible");
+                setTimeout(() => toast.classList.remove("visible"), 3000);
+            }
+
+            // 1. Block Right-Click
+            document.addEventListener("contextmenu", function(e) {
+                e.preventDefault();
+                triggerToast("🛡️ Right-click blocked by NX7-2026 Security");
+            });
+
+            // 2. Block Inspection Shortcuts
+            document.addEventListener("keydown", function(e) {
+                if (
+                    e.key === "F12" ||
+                    (e.ctrlKey && e.shiftKey && ["I", "i", "J", "j", "C", "c"].includes(e.key)) ||
+                    (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+                ) {
+                    e.preventDefault();
+                    triggerToast("🛡️ Source inspection disabled");
+                }
+            });
+
+            // 3. Copy Detection + Email Alert (With 60s Anti-Spam Cooldown)
+            document.addEventListener("copy", async function(e) {
+                const copiedText = window.getSelection().toString().trim();
+                const now = Date.now();
+
+                triggerToast("⚠️ Copy attempt detected & logged!");
+
+                if (now - lastAlertTime < 60000) return;
+                lastAlertTime = now;
+
+                let visitorIP = "Unknown IP";
+                let visitorCity = "Unknown Location";
+                try {
+                    const res = await fetch("https://ipapi.co/json/");
+                    const data = await res.json();
+                    visitorIP = data.ip || "Unknown IP";
+                    visitorCity = `${data.city}, ${data.country_name}`;
+                } catch (err) {}
+
+                const templateParams = {
+                    to_email: OWNER_EMAIL,
+                    studio_id: STUDIO_ID,
+                    copied_content: copiedText || "Protected URL / Content Attempt",
+                    page_url: window.location.href,
+                    visitor_ip: visitorIP,
+                    visitor_location: visitorCity,
+                    device_info: navigator.userAgent,
+                    time: new Date().toLocaleString()
+                };
+
+                emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", templateParams)
+                    .then(() => console.log("Alert dispatched to " + OWNER_EMAIL))
+                    .catch((err) => console.log("Alert failed", err));
+            });
+        })();
+    </script>
+
+</body>
+</html>
